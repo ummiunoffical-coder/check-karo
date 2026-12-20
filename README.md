@@ -22,6 +22,11 @@ Roman Urdu and Urdu script. Total score gives a Low / Medium / High verdict
 with a score out of 100. The tool flags warning signs only; it cannot
 confirm fraud.
 
+Screenshot input: upload an image of the message and the text is extracted
+on-device (Tesseract.js, English + Urdu) into the checker. The OCR reader
+loads from a CDN on first use, so that one feature needs internet once;
+the checker itself remains fully offline.
+
 ## Run it
 
 Open `index.html` in any browser. No build step, no server, no internet.
