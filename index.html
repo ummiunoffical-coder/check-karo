@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Check Karo — Scam Checker</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Noto Sans Arabic", sans-serif; background: #eef2f6; color: #14212e; min-height: 100vh; }
+  .topbar { background: #0b2a4a; color: #fff; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand svg { flex: none; }
+  .brand .name { font-size: 21px; font-weight: 700; letter-spacing: .3px; }
+  .brand .sub { font-size: 12px; color: #b9cfe2; letter-spacing: .4px; text-transform: uppercase; }
+  .langbar { display: flex; gap: 0; border: 1px solid #33587c; border-radius: 6px; overflow: hidden; }
+  .langbar button { background: transparent; color: #cfe0ef; border: 0; padding: 7px 16px; font-size: 14px; cursor: pointer; }
+  .langbar button.active { background: #fff; color: #0b2a4a; font-weight: 700; }
+  .hero { background: linear-gradient(180deg, #0e3358, #0b2a4a); color: #fff; padding: 30px 20px 34px; text-align: center; }
+  .hero h1 { font-size: 30px; font-weight: 700; line-height: 1.25; max-width: 620px; margin: 0 auto; }
+  .hero p { color: #c3d5e6; margin: 12px auto 0; font-size: 15.5px; line-height: 1.65; max-width: 560px; }
+  .trust { display: flex; justify-content: center; gap: 26px; flex-wrap: wrap; margin-top: 20px; }
+  .trust div { font-size: 13px; color: #d7e5f2; }
+  .trust b { display: block; font-size: 19px; color: #fff; }
+  .wrap { max-width: 680px; margin: -18px auto 0; padding: 0 16px 44px; position: relative; }
+  .card { background: #fff; border: 1px solid #d8e1ea; border-radius: 10px; box-shadow: 0 6px 22px rgba(11,42,74,.10); padding: 22px; }
+  .card label { display: block; font-size: 13px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: #51657a; margin-bottom: 9px; }
+  textarea { width: 100%; min-height: 128px; background: #f8fafc; color: #14212e; border: 1px solid #c4d2df; border-radius: 8px; padding: 13px 14px; font-size: 16px; line-height: 1.55; resize: vertical; font-family: inherit; }
+  textarea:focus { outline: 2px solid #0e6ba8; border-color: #0e6ba8; background: #fff; }
+  .samples { margin: 16px 0 4px; }
+  .samples p { color: #51657a; font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+  .samples .row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .samples button { background: #fff; color: #0b2a4a; border: 1px solid #b9c9d8; padding: 8px 13px; border-radius: 999px; font-size: 13.5px; cursor: pointer; }
+  .samples button:hover { border-color: #0e6ba8; color: #0e6ba8; }
+  #checkBtn { width: 100%; background: #0e6ba8; color: #fff; border: 0; padding: 15px; border-radius: 8px; font-size: 17px; font-weight: 700; cursor: pointer; margin-top: 16px; letter-spacing: .3px; }
+  #checkBtn:hover { background: #0b5a8c; }
+  #result { margin-top: 20px; display: none; }
+  .verdict { border-radius: 10px; padding: 18px 20px; color: #fff; }
+  .verdict .level { font-size: 24px; font-weight: 800; }
+  .verdict .sub { margin-top: 4px; font-size: 14.5px; opacity: .94; line-height: 1.55; }
+  .meter { height: 8px; background: rgba(20,33,46,.14); border-radius: 99px; margin-top: 14px; overflow: hidden; }
+  .meter i { display: block; height: 100%; background: currentColor; border-radius: 99px; transition: width .5s ease; }
+  .low { background: #f0fdf4; color: #14532d; border: 1px solid #86efac; } .medium { background: #fffbeb; color: #78350f; border: 1px solid #fcd34d; } .high { background: #fef2f2; color: #7f1d1d; border: 1px solid #fca5a5; }
+  .sign { background: #fff; border: 1px solid #d8e1ea; border-left: 4px solid #d97706; border-radius: 8px; padding: 14px 16px; margin-top: 12px; }
+  .sign h3 { font-size: 15.5px; color: #0b2a4a; margin-bottom: 5px; }
+  .sign p { font-size: 14.5px; line-height: 1.6; color: #3c4f63; }
+  .nextstep { background: #e8f2fa; border: 1px solid #bcd8ee; border-radius: 8px; padding: 14px 16px; margin-top: 12px; font-size: 15px; line-height: 1.65; color: #0b2a4a; }
+  .none { background: #fff; border: 1px solid #d8e1ea; border-radius: 8px; padding: 14px 16px; margin-top: 12px; font-size: 15px; line-height: 1.65; color: #3c4f63; }
+  .how { margin-top: 26px; }
+  .how h2 { font-size: 17px; color: #0b2a4a; margin-bottom: 12px; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .step { background: #fff; border: 1px solid #d8e1ea; border-radius: 8px; padding: 14px; }
+  .step b { display: inline-flex; width: 26px; height: 26px; border-radius: 50%; background: #0b2a4a; color: #fff; align-items: center; justify-content: center; font-size: 14px; margin-bottom: 8px; }
+  .step p { font-size: 13.5px; line-height: 1.55; color: #3c4f63; }
+  @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } .hero h1 { font-size: 25px; } }
+  footer { text-align: center; color: #6b7f93; font-size: 13px; margin-top: 30px; line-height: 1.7; padding: 0 16px 30px; }
+  [dir="rtl"] body, [dir="rtl"] textarea, [dir="rtl"] button { font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Noto Naskh Arabic", Tahoma, sans-serif; }
+  [dir="rtl"] .sign p, [dir="rtl"] .nextstep, [dir="rtl"] .none, [dir="rtl"] .hero p { line-height: 2.05; }
+  [dir="rtl"] textarea, [dir="rtl"] .sign p, [dir="rtl"] .nextstep, [dir="rtl"] .none, [dir="rtl"] .step p { text-align: right; }
+  [dir="rtl"] .sign { border-left: 1px solid #d8e1ea; border-right: 4px solid #d97706; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="topbar">
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3z" fill="#0e6ba8" stroke="#7fc4ea" stroke-width="1"/><path d="M8.5 12.2l2.4 2.4 4.6-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><div class="name">Check Karo</div><div class="sub" id="brandSub">Scam Message Checker</div></div>
+    </div>
+    <div class="langbar">
+      <button id="btnEn" class="active" onclick="setLang('en')">English</button>
+      <button id="btnUr" onclick="setLang('ur')">اردو</button>
+    </div>
+  </div>
+
+  <div class="hero">
+    <h1 id="heroTitle">Is this message a scam? Check before you reply.</h1>
+    <p id="tagline">Paste a suspicious message. We flag the danger signs — in English and Urdu, even offline.</p>
+    <div class="trust">
+      <div><b>9</b><span id="t1">danger signs checked</span></div>
+      <div><b>2</b><span id="t2">languages, English + Urdu</span></div>
+      <div><b>0</b><span id="t3">data leaves your phone</span></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="card">
+      <label id="msgLabel" for="msg">Suspicious message</label>
+      <textarea id="msg" placeholder="Paste the suspicious message here..." oninput="document.getElementById('charCount').textContent=this.value.length"></textarea><div style="text-align:right;color:#8496a9;font-size:12px;margin-top:5px"><span id="charCount">0</span></div>
+      <div class="samples">
+        <p id="samplesLabel">Try a sample:</p>
+        <div class="row" id="sampleRow"></div>
+      </div>
+      <button id="checkBtn" onclick="check()">Check Karo</button>
+      <div id="result"></div>
+    </div>
+
+    <div class="how">
+      <h2 id="howTitle">How it works</h2>
+      <div class="steps">
+        <div class="step"><b>1</b><p id="s1">Paste the message you received — SMS, WhatsApp or email.</p></div>
+        <div class="step"><b>2</b><p id="s2">Check Karo scores nine known fraud patterns in English, Roman Urdu and Urdu.</p></div>
+        <div class="step"><b>3</b><p id="s3">Read the verdict and the next safe step before you reply or pay.</p></div>
+      </div>
+    </div>
+  </div>
+  <footer id="footer">Processed locally in your browser · Zero data uploaded · Ruleset v1.0, 9 checks.<br>This tool flags warning signs; it cannot confirm fraud. Verify independently.<br>Built for Cosmo Hacks 2026 — Middle &amp; High School division.</footer>
+</div>
+<script>
+const SAMPLES = [
+  { en: "Congratulations! You won Rs 500,000. Send Rs 2,000 processing fee now to claim.",
+    ur: "مبارک ہو! آپ نے 500,000 روپے جیتے ہیں۔ وصولی کے لیے ابھی 2,000 روپے فیس بھیجیں۔",
+    labelEn: "Prize fee", labelUr: "انعام کی فیس" },
+  { en: "Your bank account will be blocked today. Share the OTP code we just sent.",
+    ur: "آپ کا بینک اکاؤنٹ آج بند ہو جائے گا۔ جو OTP کوڈ بھیجا ہے وہ بتائیں۔",
+    labelEn: "Bank OTP", labelUr: "بینک کوڈ" },
+  { en: "Payment done, screenshot attached. Please dispatch the phone immediately.",
+    ur: "ادائیگی ہو گئی، اسکرین شاٹ لگا ہے۔ فون فوراً بھیج دیں۔",
+    labelEn: "Fake payment", labelUr: "جعلی ادائیگی" },
+  { en: "Selected for the job. Pay Rs 1,500 registration fee on this number to confirm.",
+    ur: "نوکری کے لیے منتخب ہو گئے ہیں۔ تصدیق کے لیے اس نمبر پر 1,500 روپے رجسٹریشن فیس بھیجیں۔",
+    labelEn: "Job fee", labelUr: "نوکری کی فیس" },
+  { en: "Scholarship approved. Deposit Rs 3,000 security in the officer's personal account today.",
+    ur: "وظیفہ منظور ہو گیا ہے۔ آج ہی افسر کے ذاتی اکاؤنٹ میں 3,000 روپے سیکیورٹی جمع کرائیں۔",
+    labelEn: "Scholarship fee", labelUr: "وظیفے کی فیس" }
+];
+
+// Each sign: score weight + keyword patterns (English + Roman Urdu + Urdu script)
+const SIGNS = [
+  { id: "urgency", weight: 2,
+    titleEn: "Urgency pressure", titleUr: "فوری دباؤ",
+    bodyEn: "The message pushes you to act immediately. Scammers use hurry so you do not stop to verify.",
+    bodyUr: "پیغام فوراً عمل کرنے کا دباؤ ڈالتا ہے۔ فراڈی جلدی اس لیے کراتے ہیں کہ آپ جانچنے نہ رکیں۔",
+    patterns: [/\bnow\b/i, /\btoday\b/i, /immediately/i, /urgent/i, /last chance/i, /within \d+\s*(hour|minute)/i, /account will be (blocked|closed|suspended)/i, /verify your account/i, /account verification/i, /اکاؤنٹ کی تصدیق/, /abhi/i, /foran/i, /jaldi/i, /فوراً/, /ابھی/, /آج ہی/, /بند ہو جائے گا/] },
+  { id: "payfirst", weight: 3,
+    titleEn: "Pay first", titleUr: "پیشنگی ادائیگی کا مطالبہ",
+    bodyEn: "You are asked to pay a fee before receiving anything. Real prizes, jobs and scholarships do not work this way.",
+    bodyUr: "کچھ ملنے سے پہلے فیس مانگی جا رہی ہے۔ اصل انعام، نوکری یا وظیفہ اس طرح نہیں ملتا۔",
+    patterns: [/processing fee/i, /registration fee/i, /security (fee|deposit)/i, /send rs/i, /pay rs/i, /deposit rs/i, /fee (bhej|send|pay)/i, /فیس بھیجیں/, /جمع کرائیں/, /رقم بھیجیں/] },
+  { id: "otp", weight: 4,
+    titleEn: "OTP, PIN or password", titleUr: "او ٹی پی یا پاس ورڈ",
+    bodyEn: "Someone is asking for a secret code. No bank or company ever needs your OTP or PIN.",
+    bodyUr: "خفیہ کوڈ مانگا جا رہا ہے۔ کوئی بینک یا کمپنی آپ کا OTP یا PIN کبھی نہیں مانگتی۔",
+    patterns: [/\botp\b/i, /\bpin\b/i, /password/i, /verification code/i, /share the code/i, /کوڈ بتائیں/, /پاس ورڈ/] },
+  { id: "link", weight: 2,
+    titleEn: "Strange link", titleUr: "مشکوک لنک",
+    bodyEn: "The link does not match the real organisation. Do not open it; type the official address yourself.",
+    bodyUr: "لنک اصل ادارے سے میل نہیں کھاتا۔ اسے نہ کھولیں، سرکاری پتہ خود لکھ کر جائیں۔",
+    patterns: [/https?:\/\//i, /\b(bit\.ly|tinyurl|t\.co|goo\.gl)\b/i, /click (here|the link)/i, /لنک کھولیں/, /کلک کریں/] },
+  { id: "personal", weight: 3,
+    titleEn: "Personal number for money", titleUr: "ذاتی اکاؤنٹ میں رقم",
+    bodyEn: "Money is asked on a personal mobile number instead of an official account.",
+    bodyUr: "رقم سرکاری اکاؤنٹ کے بجائے ذاتی موبائل نمبر پر مانگی جا رہی ہے۔",
+    patterns: [/personal account/i, /on this number/i, /easypaisa|jazzcash/i, /ذاتی اکاؤنٹ/, /اس نمبر پر/] },
+  { id: "toogood", weight: 3,
+    titleEn: "Too-good promise", titleUr: "غیر حقیقی وعدہ",
+    bodyEn: "The reward is far bigger than anything you did to earn it. That gap is the warning.",
+    bodyUr: "انعام اس کام سے کہیں بڑا ہے جو آپ نے کیا ہی نہیں۔ یہی فرق خطرے کی نشانی ہے۔",
+    patterns: [/you (have )?won/i, /congratulations/i, /lottery/i, /prize/i, /selected for the job/i, /scholarship approved/i, /مبارک ہو/, /جیتے ہیں/, /منتخب ہو گئے/, /وظیفہ منظور/] },
+  { id: "screenshot", weight: 3,
+    titleEn: "Fake payment proof", titleUr: "جعلی رسید",
+    bodyEn: "A screenshot is not payment. Check your own account balance before sending anything.",
+    bodyUr: "اسکرین شاٹ ادائیگی نہیں ہوتا۔ کچھ بھیجنے سے پہلے اپنے اکاؤنٹ کا بیلنس خود دیکھیں۔",
+    patterns: [/screenshot/i, /payment done/i, /dispatch/i, /اسکرین شاٹ/, /ادائیگی ہو گئی/] },
+  { id: "authority", weight: 2,
+    titleEn: "Fake government authority", titleUr: "جعلی سرکاری ادارہ",
+    bodyEn: "The message claims to be from a government department. Real departments do not ask for fees or codes by SMS or WhatsApp — verify on the official website or office.",
+    bodyUr: "پیغام کسی سرکاری ادارے کی طرف سے ہونے کا دعویٰ کرتا ہے۔ اصل ادارے SMS یا WhatsApp پر فیس یا کوڈ نہیں مانگتے — سرکاری ویب سائٹ یا دفتر سے تصدیق کریں۔",
+    patterns: [/\bnadra\b/i, /\bfbr\b/i, /\bfia\b/i, /\bbisp\b/i, /benazir/i, /ehsaas/i, /wazir.?e.?azam/i, /prime minister (scheme|program)/i, /حکومت/, /بینظیر/, /احساس پروگرام/] },
+  { id: "impersonation", weight: 3,
+    titleEn: "Impersonation", titleUr: "کسی اور کا روپ",
+    bodyEn: "Someone claiming to be a relative, friend or official is asking for money. Call that person on their known number before sending anything.",
+    bodyUr: "کوئی رشتہ دار، دوست یا افسر بن کر رقم مانگ رہا ہے۔ کچھ بھیجنے سے پہلے اس شخص کو اس کے معلوم نمبر پر خود کال کریں۔",
+    patterns: [/main (tumhara|aap ka|tera) (bhai|dost|beta|baap)/i, /i am your (brother|friend|son|father|teacher)/i, /new number/i, /mera naya number/i, /میں تمہارا بھائی/, /نیا نمبر/] }
+];
+
+const UI = {
+  en: { tagline: "Paste a suspicious message. We flag the danger signs — in English and Urdu, even offline.",
+        placeholder: "Paste the suspicious message here...", samples: "Try a sample:", check: "Check Karo",
+        low: "Low risk", lowSub: "No strong danger signs found — still verify yourself.",
+        medium: "Medium risk", mediumSub: "Some danger signs. Stop and verify before replying.",
+        high: "High risk", highSub: "Strong danger signs. Do not reply, do not pay.",
+        none: "No known danger signs matched this message. That is not a guarantee it is safe — if money or a code is involved, verify through the official app or office yourself.",
+        next: "Next step: Do not open the link. Do not share any code. Open the official app or office yourself and check there.",
+        empty: "Paste a message first, or tap a sample above.",
+        brandSub: "Scam Message Checker", heroTitle: "Is this message a scam? Check before you reply.",
+        t1: "danger signs checked", t2: "languages, English + Urdu", t3: "data leaves your phone",
+        msgLabel: "Suspicious message", howTitle: "How it works",
+        s1: "Paste the message you received — SMS, WhatsApp or email.",
+        s2: "Check Karo scores nine known fraud patterns in English, Roman Urdu and Urdu.",
+        s3: "Read the verdict and the next safe step before you reply or pay.",
+        footer: "Processed locally in your browser · Zero data uploaded · Ruleset v1.0, 9 checks.<br>This tool flags warning signs; it cannot confirm fraud. Verify independently.<br>Built for Cosmo Hacks 2026 — Middle &amp; High School division." },
+  ur: { tagline: "مشکوک پیغام چسپاں کریں۔ ہم خطرے کی نشانیاں بتائیں گے — انگریزی اور اردو میں، انٹرنیٹ کے بغیر بھی۔",
+        placeholder: "مشکوک پیغام یہاں چسپاں کریں...", samples: "نمونہ آزمائیں:", check: "چیک کرو",
+        low: "کم خطرہ", lowSub: "کوئی مضبوط نشانی نہیں ملی — پھر بھی خود جانچیں۔",
+        medium: "درمیانہ خطرہ", mediumSub: "کچھ نشانیاں ہیں۔ رک کر تصدیق کریں۔",
+        high: "زیادہ خطرہ", highSub: "مضبوط نشانیاں ہیں۔ جواب نہ دیں، ادائیگی نہ کریں۔",
+        none: "اس پیغام میں کوئی جانی پہچانی خطرے کی نشانی نہیں ملی۔ اس کا مطلب یہ نہیں کہ یہ محفوظ ہے — رقم یا کوڈ کا معاملہ ہو تو سرکاری ایپ یا دفتر سے خود تصدیق کریں۔",
+        next: "اگلا قدم: لنک نہ کھولیں۔ کوئی کوڈ نہ دیں۔ سرکاری ایپ یا دفتر خود کھول کر وہاں جانچیں۔",
+        empty: "پہلے پیغام چسپاں کریں، یا اوپر سے نمونہ چنیں۔",
+        brandSub: "فراڈ پیغام کی جانچ", heroTitle: "کیا یہ پیغام فراڈ ہے؟ جواب دینے سے پہلے جانچیں۔",
+        t1: "خطرے کی نشانیاں", t2: "زبانیں، انگریزی + اردو", t3: "ڈیٹا فون سے باہر جاتا ہے",
+        msgLabel: "مشکوک پیغام", howTitle: "طریقہ کار",
+        s1: "موصول ہونے والا پیغام چسپاں کریں — SMS، WhatsApp یا ای میل۔",
+        s2: "Check Karo نو معلوم فراڈ نمونوں کو انگریزی، رومن اردو اور اردو میں جانچتا ہے۔",
+        s3: "جواب یا ادائیگی سے پہلے فیصلہ اور اگلا محفوظ قدم پڑھیں۔",
+        footer: "جانچ اسی فون میں ہوتی ہے · کوئی ڈیٹا باہر نہیں جاتا · اصول نامہ v1.0، 9 جانچیں۔<br>یہ آلہ صرف نشانیاں بتاتا ہے، فراڈ کی تصدیق نہیں کرتا۔ خود جانچیں۔<br>Cosmo Hacks 2026 — Middle &amp; High School division." }
+};
+
+let lang = "en";
+
+function setLang(l) {
+  lang = l;
+  document.getElementById("btnEn").classList.toggle("active", l === "en");
+  document.getElementById("btnUr").classList.toggle("active", l === "ur");
+  document.getElementById("app").dir = l === "ur" ? "rtl" : "ltr";
+  document.getElementById("tagline").textContent = UI[l].tagline;
+  document.getElementById("msg").placeholder = UI[l].placeholder;
+  document.getElementById("samplesLabel").textContent = UI[l].samples;
+  document.getElementById("checkBtn").textContent = UI[l].check;
+  document.getElementById("footer").innerHTML = UI[l].footer;
+  for (const id of ["brandSub","heroTitle","t1","t2","t3","msgLabel","howTitle","s1","s2","s3"])
+    document.getElementById(id).textContent = UI[l][id];
+  renderSamples();
+  if (document.getElementById("result").style.display === "block") check();
+}
+
+function renderSamples() {
+  const row = document.getElementById("sampleRow");
+  row.innerHTML = "";
+  SAMPLES.forEach(s => {
+    const b = document.createElement("button");
+    b.textContent = lang === "ur" ? s.labelUr : s.labelEn;
+    b.onclick = () => { const m = document.getElementById("msg"); m.value = lang === "ur" ? s.ur : s.en; document.getElementById("charCount").textContent = m.value.length; check(); };
+    row.appendChild(b);
+  });
+}
+
+function analyze(text) {
+  const found = [];
+  let score = 0;
+  for (const sign of SIGNS) {
+    if (sign.patterns.some(p => p.test(text))) { found.push(sign); score += sign.weight; }
+  }
+  const level = score >= 6 ? "high" : score >= 3 ? "medium" : "low";
+  return { found, score, level };
+}
+
+function check() {
+  const text = document.getElementById("msg").value.trim();
+  const box = document.getElementById("result");
+  box.style.display = "block";
+  if (!text) { box.innerHTML = '<div class="none">' + UI[lang].empty + "</div>"; return; }
+  const { found, level, score } = analyze(text);
+  let html = '<div class="verdict ' + level + '"><div class="level">' + UI[lang][level] + ' · ' + Math.min(100, score * 7) + '/100' +
+              '</div><div class="sub">' + UI[lang][level + "Sub"] + '</div><div class="meter"><i style="width:' + Math.min(100, score * 7) + '%"></i></div></div>';
+  if (found.length === 0) {
+    html += '<div class="none">' + UI[lang].none + "</div>";
+  } else {
+    for (const s of found) {
+      html += '<div class="sign"><h3>' + (lang === "ur" ? s.titleUr : s.titleEn) +
+              "</h3><p>" + (lang === "ur" ? s.bodyUr : s.bodyEn) + "</p></div>";
+    }
+  }
+  html += '<div class="nextstep">' + UI[lang].next + "</div>";
+  box.innerHTML = html;
+}
+
+renderSamples();
+</script>
+</body>
+</html>
