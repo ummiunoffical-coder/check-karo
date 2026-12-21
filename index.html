@@ -83,7 +83,7 @@
     <h1 id="heroTitle">Is this message a scam? Check before you reply.</h1>
     <p id="tagline">Paste a suspicious message. We flag the danger signs — in English and Urdu, even offline.</p>
     <div class="trust">
-      <div><b>18</b><span id="t1">danger signs checked</span></div>
+      <div><b>20</b><span id="t1">danger signs checked</span></div>
       <div><b>2</b><span id="t2">languages, English + Urdu</span></div>
       <div><b>0</b><span id="t3">data leaves your phone</span></div>
     </div>
@@ -113,12 +113,12 @@
       <h2 id="howTitle">How it works</h2>
       <div class="steps">
         <div class="step"><b>1</b><p id="s1">Paste the message you received — SMS, WhatsApp or email.</p></div>
-        <div class="step"><b>2</b><p id="s2">Check Karo scores eighteen known fraud patterns in English, Roman Urdu and Urdu.</p></div>
+        <div class="step"><b>2</b><p id="s2">Check Karo scores twenty known fraud patterns in English, Roman Urdu and Urdu.</p></div>
         <div class="step"><b>3</b><p id="s3">Read the verdict and the next safe step before you reply or pay.</p></div>
       </div>
     </div>
   </div>
-  <footer id="footer">Processed locally in your browser · Zero data uploaded · Ruleset v1.6, 18 checks.<br>This tool flags warning signs; it cannot confirm fraud. Verify independently. Check Karo is not a government body and is not affiliated with any institution.<br>Built for Cosmo Hacks 2026 — Middle &amp; High School division.</footer>
+  <footer id="footer">Processed locally in your browser · Zero data uploaded · Ruleset v1.7, 20 checks.<br>This tool flags warning signs; it cannot confirm fraud. Verify independently. Check Karo is not a government body and is not affiliated with any institution.<br>Built for Cosmo Hacks 2026 — Middle &amp; High School division.</footer>
 </div>
 <script>
 const SAMPLES = [
@@ -238,6 +238,17 @@ const SIGNS = [
     bodyEn: "Someone claims money was sent to you by mistake and asks you to return it. Check your own balance first; often nothing arrived.",
     bodyUr: "کوئی کہتا ہے رقم غلطی سے آپ کو آ گئی، واپس کر دیں۔ پہلے اپنا بیلنس دیکھیں، اکثر کچھ آیا ہی نہیں ہوتا۔",
     patterns: [/ghalti se[^.]{0,40}(bhej|chala gaya|aa gaya)/i, /(wapis|wapas) (kar dein|kar do|bhej)/i, /sent by mistake/i, /غلطی سے[^۔]{0,40}بھیج/, /واپس کر دیں/] }
+,
+  { id: "mule", weight: 4,
+    titleEn: "Rent out your account", titleUr: "اپنا اکاؤنٹ کرایے پر دینا",
+    bodyEn: "You are offered commission to let someone use your JazzCash, Easypaisa or bank account. That makes you part of money laundering. Never lend your account.",
+    bodyUr: "کمییشن کے بدلے اپنا JazzCash، Easypaisa یا بینک اکاؤنٹ کسی کو استعمال کرنے کو کہا جا رہا ہے۔ اس سے آپ منی لانڈرنگ کا حصہ بن جائیں گے۔ اکاؤنٹ کبھی کرایے پر نہ دیں۔",
+    patterns: [/account[^.]{0,35}(commission|kiraya|rent)/i, /(apna|apka) (account|jazzcash|easypaisa)[^.]{0,40}(do|dein|use)/i, /commission milega/i, /اکاؤنٹ کرایے/] },
+  { id: "callback", weight: 2,
+    titleEn: "Reply or callback trap", titleUr: "جواب یا کال بیک کا جال",
+    bodyEn: "The message asks you to reply YES or wait for a callback to confirm details. The real fraud happens on that call, where a code will be asked. Do not reply; contact the official number yourself.",
+    bodyUr: "پیغام YES لکھنے یا کال بیک پر تفصیل تصدیق کرنے کو کہتا ہے۔ اصل فراڈ اسی کال پر ہوتا ہے جہاں کوڈ مانگا جائے گا۔ جواب نہ دیں، سرکاری نمبر پر خود رابطہ کریں۔",
+    patterns: [/reply yes/i, /yes likh kar/i, /callback/i, /call back/i, /representative will (call|confirm)/i, /نمائندہ کال/, /جواب دیں/] }
 
 ];
 
@@ -254,9 +265,9 @@ const UI = {
         t1: "danger signs checked", t2: "languages, English + Urdu", t3: "data leaves your phone",
         msgLabel: "Suspicious message", howTitle: "How it works", uploadText: "Or upload a screenshot of the message. Text is read on this device (reader loads once, needs internet first time).", uploadBtn: "Upload screenshot", ocrReading: "Reading text from screenshot...", ocrDone: "Text extracted. Review it above, then check.", ocrFail: "Could not read text from this image. Paste the message instead.",
         s1: "Paste the message you received — SMS, WhatsApp or email.",
-        s2: "Check Karo scores eighteen known fraud patterns in English, Roman Urdu and Urdu.",
+        s2: "Check Karo scores twenty known fraud patterns in English, Roman Urdu and Urdu.",
         s3: "Read the verdict and the next safe step before you reply or pay.",
-        footer: "Processed locally in your browser · Zero data uploaded · Ruleset v1.6, 18 checks.<br>This tool flags warning signs; it cannot confirm fraud. Verify independently. Check Karo is not a government body and is not affiliated with any institution.<br>Built for Cosmo Hacks 2026 — Middle &amp; High School division." },
+        footer: "Processed locally in your browser · Zero data uploaded · Ruleset v1.7, 20 checks.<br>This tool flags warning signs; it cannot confirm fraud. Verify independently. Check Karo is not a government body and is not affiliated with any institution.<br>Built for Cosmo Hacks 2026 — Middle &amp; High School division." },
   ur: { tagline: "مشکوک پیغام چسپاں کریں۔ ہم خطرے کی نشانیاں بتائیں گے — انگریزی اور اردو میں، انٹرنیٹ کے بغیر بھی۔",
         placeholder: "مشکوک پیغام یہاں چسپاں کریں...", samples: "نمونہ آزمائیں:", check: "چیک کرو",
         low: "کم خطرہ", lowSub: "کوئی مضبوط نشانی نہیں ملی — پھر بھی خود جانچیں۔",
@@ -269,9 +280,9 @@ const UI = {
         t1: "خطرے کی نشانیاں", t2: "زبانیں، انگریزی + اردو", t3: "ڈیٹا فون سے باہر جاتا ہے",
         msgLabel: "مشکوک پیغام", howTitle: "طریقہ کار", uploadText: "یا پیغام کا اسکرین شاٹ لگائیں۔ متن اسی فون میں پڑھا جائے گا (پہلی بار انٹرنیٹ چاہیے)۔", uploadBtn: "اسکرین شاٹ لگائیں", ocrReading: "اسکرین شاٹ سے متن پڑھا جا رہا ہے...", ocrDone: "متن نکل آیا۔ اوپر دیکھ کر جانچیں۔", ocrFail: "اس تصویر سے متن نہیں پڑھا جا سکا۔ پیغام خود چسپاں کریں۔",
         s1: "موصول ہونے والا پیغام چسپاں کریں — SMS، WhatsApp یا ای میل۔",
-        s2: "Check Karo اٹھارہ معلوم فراڈ نمونوں کو انگریزی، رومن اردو اور اردو میں جانچتا ہے۔",
+        s2: "Check Karo بیس معلوم فراڈ نمونوں کو انگریزی، رومن اردو اور اردو میں جانچتا ہے۔",
         s3: "جواب یا ادائیگی سے پہلے فیصلہ اور اگلا محفوظ قدم پڑھیں۔",
-        footer: "جانچ اسی فون میں ہوتی ہے · کوئی ڈیٹا باہر نہیں جاتا · اصول نامہ v1.6، 18 جانچیں۔<br>یہ آلہ صرف نشانیاں بتاتا ہے، فراڈ کی تصدیق نہیں کرتا۔ خود جانچیں۔ Check Karo کوئی سرکاری ادارہ نہیں اور کسی ادارے سے منسلک نہیں۔<br>Cosmo Hacks 2026 — Middle &amp; High School division." }
+        footer: "جانچ اسی فون میں ہوتی ہے · کوئی ڈیٹا باہر نہیں جاتا · اصول نامہ v1.7، 20 جانچیں۔<br>یہ آلہ صرف نشانیاں بتاتا ہے، فراڈ کی تصدیق نہیں کرتا۔ خود جانچیں۔ Check Karo کوئی سرکاری ادارہ نہیں اور کسی ادارے سے منسلک نہیں۔<br>Cosmo Hacks 2026 — Middle &amp; High School division." }
 };
 
 let lang = "en";
@@ -322,7 +333,9 @@ function analyze(text) {
     || /(bhej|bata|share|send)[^.]{0,30}(otp|code|pin|password)/i.test(norm));
   for (const sign of SIGNS) {
     if (sign.id === "otp" && otpGiven && !otpAsked) continue;
-    if (sign.patterns.some(p => p.test(text) || p.test(norm))) { found.push(sign); score += sign.weight; }
+    let hit = null;
+    for (const pat of sign.patterns) { const mm = text.match(pat) || norm.match(pat); if (mm) { hit = mm[0]; break; } }
+    if (hit) { found.push(Object.assign({}, sign, { hit })); score += sign.weight; }
   }
   // URL intelligence: brand name inside a non-official domain
   const urls = norm.match(/https?:\/\/[^\s]+|\b[a-z0-9-]+\.(com|pk|net|org|xyz|top|click|site|online)\b/gi) || [];
@@ -353,7 +366,9 @@ function check() {
   } else {
     for (const s of found) {
       html += '<div class="sign"><h3>' + (lang === "ur" ? s.titleUr : s.titleEn) +
-              "</h3><p>" + (lang === "ur" ? s.bodyUr : s.bodyEn) + "</p></div>";
+              "</h3><p>" + (lang === "ur" ? s.bodyUr : s.bodyEn) + "</p>" +
+              (s.hit ? '<p style="margin-top:6px;font-size:13px;color:#92400e;background:#fffbeb;border:1px solid #fcd34d;border-radius:6px;padding:6px 9px">' +
+                (lang === "ur" ? "پکڑا گیا لفظ: " : "Matched: ") + "<b>" + s.hit.replace(/</g,"&lt;") + "</b></p>" : "") + "</div>";
     }
   }
   html += '<div class="nextstep">' + UI[lang].next + "</div>";
