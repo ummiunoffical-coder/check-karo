@@ -396,6 +396,7 @@ async function readShot(input) {
   preview.src = URL.createObjectURL(file);
   preview.style.display = "block";
   status.textContent = UI[lang].ocrReading;
+  const btn = document.getElementById("checkBtn"); btn.disabled = true; btn.style.opacity = ".55"; btn.textContent = lang === "ur" ? "پڑھا جا رہا ہے..." : "Reading...";
   try {
     await loadOcr();
     const { data } = await Tesseract.recognize(file, "eng+urd", {
@@ -410,6 +411,8 @@ async function readShot(input) {
     check();
   } catch (e) {
     status.textContent = UI[lang].ocrFail;
+  } finally {
+    const b2 = document.getElementById("checkBtn"); b2.disabled = false; b2.style.opacity = "1"; b2.textContent = UI[lang].check;
   }
 }
 
