@@ -7,7 +7,9 @@ each one in plain English or Urdu, and tells you the next safe step.
 ## Why
 
 Scam messages in Pakistan arrive as fake prize fees, job registration fees,
-bank OTP requests, fake payment screenshots and scholarship deposits.
+bank OTP requests, fake payment screenshots, scholarship deposits,
+army-officer advance-token requests, WhatsApp code theft, fake loan
+charges and double-profit investment offers (ruleset v1.2).
 Many people cannot tell a real message from a fraud, and Urdu explanations
 are rare. Check Karo works fully offline in one file, so it runs on a cheap
 phone with no internet.
