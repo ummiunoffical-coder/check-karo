@@ -118,7 +118,7 @@
       </div>
     </div>
   </div>
-  <footer id="footer">Processed locally in your browser · Zero data uploaded · Ruleset v1.9, 23 checks.<br>This tool flags warning signs; it cannot confirm fraud. Verify independently. Check Karo is not a government body and is not affiliated with any institution.<br>Built for Cosmo Hacks 2026 — Middle &amp; High School division.</footer>
+  <footer id="footer">Processed locally in your browser · Zero data uploaded · Ruleset v2.0, 23 checks.<br>This tool flags warning signs; it cannot confirm fraud. Verify independently. Check Karo is not a government body and is not affiliated with any institution.<br>Built for Cosmo Hacks 2026 — Middle &amp; High School division.</footer>
 </div>
 <script>
 const SAMPLES = [
@@ -151,7 +151,7 @@ const SIGNS = [
     titleEn: "Urgency pressure", titleUr: "فوری دباؤ",
     bodyEn: "The message pushes you to act immediately. Scammers use hurry so you do not stop to verify.",
     bodyUr: "پیغام فوراً عمل کرنے کا دباؤ ڈالتا ہے۔ فراڈی جلدی اس لیے کراتے ہیں کہ آپ جانچنے نہ رکیں۔",
-    patterns: [/\bnow\b/i, /band ho (jaye|jayega|jayen|honay)/i, /warna/i, /aaj hi/i, /fori tor par/i, /\btoday\b/i, /immediately/i, /urgent/i, /last chance/i, /within \d+\s*(hour|minute)/i, /account will be (blocked|closed|suspended)/i, /verify your account/i, /account verification/i, /اکاؤنٹ کی تصدیق/, /abhi/i, /foran/i, /jaldi/i, /فوراً/, /ابھی/, /آج ہی/, /بند ہو جائے گا/] },
+    patterns: [/\bnow\b/i, /band ho (jaye|jayega|jayen|honay)/i, /warna/i, /aaj hi/i, /fori tor par/i, /immediately/i, /urgent/i, /last chance/i, /within \d+\s*(hour|minute)/i, /account will be (blocked|closed|suspended)/i, /verify your account/i, /account verification/i, /اکاؤنٹ کی تصدیق/, /abhi/i, /foran/i, /jaldi/i, /فوراً/, /ابھی/, /آج ہی/, /بند ہو جائے گا/] },
   { id: "payfirst", weight: 3,
     titleEn: "Pay first", titleUr: "پیشنگی ادائیگی کا مطالبہ",
     bodyEn: "You are asked to pay a fee before receiving anything. Real prizes, jobs and scholarships do not work this way.",
@@ -161,7 +161,7 @@ const SIGNS = [
     titleEn: "OTP, PIN or password", titleUr: "او ٹی پی یا پاس ورڈ",
     bodyEn: "Someone is asking for a secret code. No bank or company ever needs your OTP or PIN.",
     bodyUr: "خفیہ کوڈ مانگا جا رہا ہے۔ کوئی بینک یا کمپنی آپ کا OTP یا PIN کبھی نہیں مانگتی۔",
-    patterns: [/\botp\b/i, /code\s*(bata|batain|batao|bhejo|bhej)/i, /pin\s*(bata|bhejo)/i, /cnic[^.]{0,15}(likho|batao|bhejo)/i, /\bpin\b/i, /password/i, /verification code/i, /share the code/i, /code[^.]{0,45}(bhej|bata|share)/i, /(bhej|bata|share)[^.]{0,25}code/i, /کوڈ بتائیں/, /کوڈ[^۔]{0,40}بھیج/, /پاس ورڈ/, /card number/i, /thumb ?print/i, /angootha/i, /انگوٹھا/, /کارڈ نمبر/, /cnic (ki )?(tasveer|photo|copy)/i, /شناختی کارڈ کی تصویر/, /(whatsapp|wa) code[^.]{0,30}(aage|forward|bhej)/i, /code aage bhej/i, /delivery code/i, /address ghalat/i, /پتہ غلط/] },
+    patterns: [/\botp\b/i, /code\s*(bata|batain|batao|bhejo|bhej)/i, /pin\s*(bata|bhejo)/i, /cnic[^.]{0,15}(likho|batao|bhejo)/i, /password/i, /verification code/i, /share the code/i, /code[^.]{0,45}(bhej|bata|share)/i, /(bhej|bata|share)[^.]{0,25}code/i, /کوڈ بتائیں/, /کوڈ آیا ہے[^۔]{0,30}بتا/, /جو کوڈ آیا/, /کوڈ[^۔]{0,40}بھیج/, /پاس ورڈ/, /card number/i, /thumb ?print/i, /angootha/i, /انگوٹھا/, /کارڈ نمبر/, /cnic (ki )?(tasveer|photo|copy)/i, /شناختی کارڈ کی تصویر/, /(whatsapp|wa) code[^.]{0,30}(aage|forward|bhej)/i, /code aage bhej/i, /delivery code/i, /address ghalat/i, /پتہ غلط/] },
   { id: "link", weight: 2,
     titleEn: "Strange link", titleUr: "مشکوک لنک",
     bodyEn: "The link does not match the real organisation. Do not open it; type the official address yourself.",
@@ -176,7 +176,7 @@ const SIGNS = [
     titleEn: "Too-good promise", titleUr: "غیر حقیقی وعدہ",
     bodyEn: "The reward is far bigger than anything you did to earn it. That gap is the warning.",
     bodyUr: "انعام اس کام سے کہیں بڑا ہے جو آپ نے کیا ہی نہیں۔ یہی فرق خطرے کی نشانی ہے۔",
-    patterns: [/you (have )?won/i, /mubarak ho/i, /inam (mila|mil gaya|jeeta)/i, /jeetay hain|jeet gaye/i, /nokri pakki/i, /wazifa approve/i, /selected ho gaye/i, /congratulations/i, /lottery/i, /prize/i, /selected for the job/i, /scholarship approved/i, /ghar baithe[^.]{0,35}(kamayein|kamao|kamai)/i, /roz(ana)?\s*\d+[^.]{0,25}(kamayein|kamao)/i, /(paisay|raqam|munafa|profit)[^.]{0,25}double/i, /double[^.]{0,25}(munafa|profit|ho jayenge|ho jayega)/i, /guaranteed (profit|munafa|income)/i, /loan approve/i, /مبارک ہو/, /جیتے ہیں/, /منتخب ہو گئے/, /وظیفہ منظور/, /گھر بیٹھے[^۔]{0,35}کمائیں/, /منافع ڈبل/] },
+    patterns: [/you (have )?won/i, /mubarak ho[^.]{0,40}(inam|jeet|won|prize|selected)/i, /inam (mila|mil gaya|jeeta)/i, /jeetay hain|jeet gaye/i, /nokri pakki/i, /wazifa approve/i, /selected ho gaye/i, /congratulations/i, /lottery/i, /prize/i, /selected for the job/i, /scholarship approved/i, /ghar baithe[^.]{0,35}(kamayein|kamao|kamai)/i, /roz(ana)?\s*\d+[^.]{0,25}(kamayein|kamao)/i, /(paisay|raqam|munafa|profit)[^.]{0,25}double/i, /double[^.]{0,25}(munafa|profit|ho jayenge|ho jayega)/i, /guaranteed (profit|munafa|income)/i, /loan approve/i, /مبارک ہو[^۔]{0,40}(انعام|جیت|منتخب)/, /جیتے ہیں/, /منتخب ہو گئے/, /وظیفہ منظور/, /گھر بیٹھے[^۔]{0,35}کمائیں/, /منافع ڈبل/] },
   { id: "screenshot", weight: 3,
     titleEn: "Fake payment proof", titleUr: "جعلی رسید",
     bodyEn: "A screenshot is not payment. Check your own account balance before sending anything.",
@@ -283,7 +283,7 @@ const UI = {
         s1: "Paste the message you received — SMS, WhatsApp or email.",
         s2: "Check Karo scores twenty-three known fraud patterns in English, Roman Urdu and Urdu.",
         s3: "Read the verdict and the next safe step before you reply or pay.",
-        footer: "Processed locally in your browser · Zero data uploaded · Ruleset v1.9, 23 checks.<br>This tool flags warning signs; it cannot confirm fraud. Verify independently. Check Karo is not a government body and is not affiliated with any institution.<br>Built for Cosmo Hacks 2026 — Middle &amp; High School division." },
+        footer: "Processed locally in your browser · Zero data uploaded · Ruleset v2.0, 23 checks.<br>This tool flags warning signs; it cannot confirm fraud. Verify independently. Check Karo is not a government body and is not affiliated with any institution.<br>Built for Cosmo Hacks 2026 — Middle &amp; High School division." },
   ur: { tagline: "مشکوک پیغام چسپاں کریں۔ ہم خطرے کی نشانیاں بتائیں گے — انگریزی اور اردو میں، انٹرنیٹ کے بغیر بھی۔",
         placeholder: "مشکوک پیغام یہاں چسپاں کریں...", samples: "نمونہ آزمائیں:", check: "چیک کرو",
         low: "کم خطرہ", lowSub: "کوئی مضبوط نشانی نہیں ملی — پھر بھی خود جانچیں۔",
@@ -298,7 +298,7 @@ const UI = {
         s1: "موصول ہونے والا پیغام چسپاں کریں — SMS، WhatsApp یا ای میل۔",
         s2: "Check Karo تئیس معلوم فراڈ نمونوں کو انگریزی، رومن اردو اور اردو میں جانچتا ہے۔",
         s3: "جواب یا ادائیگی سے پہلے فیصلہ اور اگلا محفوظ قدم پڑھیں۔",
-        footer: "جانچ اسی فون میں ہوتی ہے · کوئی ڈیٹا باہر نہیں جاتا · اصول نامہ v1.9، 23 جانچیں۔<br>یہ آلہ صرف نشانیاں بتاتا ہے، فراڈ کی تصدیق نہیں کرتا۔ خود جانچیں۔ Check Karo کوئی سرکاری ادارہ نہیں اور کسی ادارے سے منسلک نہیں۔<br>Cosmo Hacks 2026 — Middle &amp; High School division." }
+        footer: "جانچ اسی فون میں ہوتی ہے · کوئی ڈیٹا باہر نہیں جاتا · اصول نامہ v2.0، 23 جانچیں۔<br>یہ آلہ صرف نشانیاں بتاتا ہے، فراڈ کی تصدیق نہیں کرتا۔ خود جانچیں۔ Check Karo کوئی سرکاری ادارہ نہیں اور کسی ادارے سے منسلک نہیں۔<br>Cosmo Hacks 2026 — Middle &amp; High School division." }
 };
 
 let lang = "en";
@@ -337,7 +337,7 @@ function normalize(t) {
           .replace(/pa\$\$word/gi, "password")
           .replace(/easypa1sa/gi, "easypaisa")
           .replace(/jazzca\$h/gi, "jazzcash")
-          .replace(/([a-z])\s+(?=[a-z]\b)/gi, "$1");
+          ;
 }
 function analyze(text) {
   const norm = normalize(text);
@@ -347,7 +347,7 @@ function analyze(text) {
   const otpGiven = /(your|aap ka|apka) (otp|code)[^.]{0,30}(is|hai|yeh hai)/i.test(norm)
     || /(otp|code)[:\s]+\d{4,8}/i.test(norm)
     || /do not share|share na (karein|karo|karna)|kisi ko na (batain|batayein|dein)/i.test(norm);
-  const otpAsked = !/do not share|share na|kisi ko na/i.test(norm) && (/(otp|code|pin|password)[^.]{0,45}(bhej|bata|share|send|tell|dein|do\b)/i.test(norm)
+  const otpAsked = (/send me|mujhe bhej|mujhe bata|jo code aaya|jo code aya|code aaya hai|کوڈ آیا ہے/.test(norm.toLowerCase()) || !/do not share|share na|kisi ko na/i.test(norm)) && (/(otp|code|pin|password)[^.]{0,45}(bhej|bata|share|send|tell|dein|do\b)/i.test(norm)
     || /(bhej|bata|share|send)[^.]{0,30}(otp|code|pin|password)/i.test(norm));
   for (const sign of SIGNS) {
     if (sign.id === "otp" && otpGiven && !otpAsked) continue;
@@ -356,14 +356,14 @@ function analyze(text) {
     if (hit) { found.push(Object.assign({}, sign, { hit })); score += sign.weight; }
   }
   // URL intelligence: brand name inside a non-official domain
-  const urls = norm.match(/https?:\/\/[^\s]+|\b[a-z0-9-]+\.(com|pk|net|org|xyz|top|click|site|online)\b/gi) || [];
+  const urls = norm.match(/https?:\/\/[^\s]+|\b[a-z0-9-]+\.(com|pk|net|org|xyz|top|click|site|online|info|live|app|link|icu|buzz)\b/gi) || [];
   const brands = ["easypaisa","jazzcash","meezan","hbl","ubl","mcb","nadra","bisp","fbr","daraz","telenor","jazz","zong"];
   const official = ["easypaisa.com.pk","jazzcash.com.pk","meezanbank.com","hbl.com","ubldigital.com","mcb.com.pk","nadra.gov.pk","bisp.gov.pk","fbr.gov.pk","daraz.pk","telenor.com.pk","jazz.com.pk","zong.com.pk"];
   for (const u of urls) {
     const host = u.replace(/^https?:\/\//i,"").split("/")[0].toLowerCase();
     const brandHit = brands.some(b => host.includes(b));
     const isOfficial = official.some(o => host === o || host.endsWith("." + o));
-    if (brandHit && !isOfficial && !found.some(f => f.id === "link")) {
+    if (brandHit && !isOfficial) {
       found.push(SIGNS.find(x => x.id === "link")); score += 3;
     }
   }
