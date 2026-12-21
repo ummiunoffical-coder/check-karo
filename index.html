@@ -83,7 +83,7 @@
     <h1 id="heroTitle">Is this message a scam? Check before you reply.</h1>
     <p id="tagline">Paste a suspicious message. We flag the danger signs — in English and Urdu, even offline.</p>
     <div class="trust">
-      <div><b>20</b><span id="t1">danger signs checked</span></div>
+      <div><b>23</b><span id="t1">danger signs checked</span></div>
       <div><b>2</b><span id="t2">languages, English + Urdu</span></div>
       <div><b>0</b><span id="t3">data leaves your phone</span></div>
     </div>
@@ -113,12 +113,12 @@
       <h2 id="howTitle">How it works</h2>
       <div class="steps">
         <div class="step"><b>1</b><p id="s1">Paste the message you received — SMS, WhatsApp or email.</p></div>
-        <div class="step"><b>2</b><p id="s2">Check Karo scores twenty known fraud patterns in English, Roman Urdu and Urdu.</p></div>
+        <div class="step"><b>2</b><p id="s2">Check Karo scores twenty-three known fraud patterns in English, Roman Urdu and Urdu.</p></div>
         <div class="step"><b>3</b><p id="s3">Read the verdict and the next safe step before you reply or pay.</p></div>
       </div>
     </div>
   </div>
-  <footer id="footer">Processed locally in your browser · Zero data uploaded · Ruleset v1.7, 20 checks.<br>This tool flags warning signs; it cannot confirm fraud. Verify independently. Check Karo is not a government body and is not affiliated with any institution.<br>Built for Cosmo Hacks 2026 — Middle &amp; High School division.</footer>
+  <footer id="footer">Processed locally in your browser · Zero data uploaded · Ruleset v1.8, 23 checks.<br>This tool flags warning signs; it cannot confirm fraud. Verify independently. Check Karo is not a government body and is not affiliated with any institution.<br>Built for Cosmo Hacks 2026 — Middle &amp; High School division.</footer>
 </div>
 <script>
 const SAMPLES = [
@@ -201,7 +201,7 @@ const SIGNS = [
     titleEn: "Screen sharing / remote access", titleUr: "اسکرین شیئر یا ریموٹ رسائی",
     bodyEn: "You are asked to share your screen or stay on call while following instructions. No bank or company does this. Hang up.",
     bodyUr: "اسکرین شیئر کرنے یا کال پر رہ کر ہدایات ماننے کو کہا جا رہا ہے۔ کوئی بینک یا کمپنی ایسا نہیں کرتی۔ کال بند کریں۔",
-    patterns: [/anydesk/i, /teamviewer/i, /screen share/i, /screen (share|dikhao)/i, /call par raho/i, /اسکرین شیئر/, /\*21\*/, /call forward/i] },
+    patterns: [/anydesk/i, /teamviewer/i, /screen share/i, /screen (share|dikhao)/i, /call par raho/i, /اسکرین شیئر/, /\*21\*/, /call forward/i, /\*\*(21|67|61|62)\*/, /##002#/] },
   { id: "qr", weight: 3,
     titleEn: "QR code to receive money", titleUr: "QR سے رقم ملنے کا جھانسہ",
     bodyEn: "Scanning a QR code sends money, it does not receive it. Anyone saying scan to receive is scamming.",
@@ -249,6 +249,22 @@ const SIGNS = [
     bodyEn: "The message asks you to reply YES or wait for a callback to confirm details. The real fraud happens on that call, where a code will be asked. Do not reply; contact the official number yourself.",
     bodyUr: "پیغام YES لکھنے یا کال بیک پر تفصیل تصدیق کرنے کو کہتا ہے۔ اصل فراڈ اسی کال پر ہوتا ہے جہاں کوڈ مانگا جائے گا۔ جواب نہ دیں، سرکاری نمبر پر خود رابطہ کریں۔",
     patterns: [/reply yes/i, /yes likh kar/i, /callback/i, /call back/i, /representative will (call|confirm)/i, /نمائندہ کال/, /جواب دیں/] }
+,
+  { id: "charity", weight: 3,
+    titleEn: "Fake charity / donation", titleUr: "جعلی چندہ مہم",
+    bodyEn: "Donation is asked on a personal wallet in the name of zakat, a madrasa or flood relief. Real foundations collect through official accounts. Verify on their official page first.",
+    bodyUr: "زکوٰۃ، مدرسے یا سیلاب ریلیف کے نام پر ذاتی والیٹ میں چندہ مانگا جا رہا ہے۔ اصل فاؤنڈیشن سرکاری اکاؤنٹ سے لیتی ہیں۔ پہلے ان کے سرکاری صفحے سے تصدیق کریں۔",
+    patterns: [/(zakat|sadqa|chanda|donation)[^.]{0,45}(bhej|dein|is number)/i, /(madrasa|flood relief|selab)[^.]{0,40}(chanda|donation|madad)/i, /زکوٰۃ[^۔]{0,40}بھیج/, /چندہ بھیجیں/] },
+  { id: "loanapp", weight: 3,
+    titleEn: "Loan app blackmail", titleUr: "لون ایپ بلیک میل",
+    bodyEn: "Threat to leak contacts or edited photos over a loan. Illegal loan apps do this. Do not pay; report to NCCIA 1799 and SECP.",
+    bodyUr: "قرض پر کانٹیکٹس یا ترمیم شدہ تصاویر لیک کرنے کی دھمکی۔ غیر قانونی لون ایپس یہی کرتی ہیں۔ ادائیگی نہ کریں، NCCIA 1799 اور SECP کو رپورٹ کریں۔",
+    patterns: [/(contacts|tasaveer|photos)[^.]{0,35}(leak|viral|bhej dein ge)/i, /loan app/i, /تصاویر لیک/, /کانٹیکٹس/] },
+  { id: "fakestore", weight: 2,
+    titleEn: "Fake online store", titleUr: "جعلی آن لائن اسٹور",
+    bodyEn: "Price far below market, advance payment only, no cash on delivery. That combination is a fake store. Prefer cash on delivery.",
+    bodyUr: "قیمت بازار سے بہت کم، صرف ایڈوانس ادائیگی، کیش آن ڈیلیوری نہیں۔ یہ جعلی اسٹور کی پہچان ہے۔ کیش آن ڈیلیوری کو ترجیح دیں۔",
+    patterns: [/(advance payment|pehle payment)[^.]{0,35}(delivery|order)/i, /no cash on delivery/i, /cod (nahi|available nahi)/i, /ایڈوانس ادائیگی/] }
 
 ];
 
@@ -265,9 +281,9 @@ const UI = {
         t1: "danger signs checked", t2: "languages, English + Urdu", t3: "data leaves your phone",
         msgLabel: "Suspicious message", howTitle: "How it works", uploadText: "Or upload a screenshot of the message. Text is read on this device (reader loads once, needs internet first time).", uploadBtn: "Upload screenshot", ocrReading: "Reading text from screenshot...", ocrDone: "Text extracted. Review it above, then check.", ocrFail: "Could not read text from this image. Paste the message instead.",
         s1: "Paste the message you received — SMS, WhatsApp or email.",
-        s2: "Check Karo scores twenty known fraud patterns in English, Roman Urdu and Urdu.",
+        s2: "Check Karo scores twenty-three known fraud patterns in English, Roman Urdu and Urdu.",
         s3: "Read the verdict and the next safe step before you reply or pay.",
-        footer: "Processed locally in your browser · Zero data uploaded · Ruleset v1.7, 20 checks.<br>This tool flags warning signs; it cannot confirm fraud. Verify independently. Check Karo is not a government body and is not affiliated with any institution.<br>Built for Cosmo Hacks 2026 — Middle &amp; High School division." },
+        footer: "Processed locally in your browser · Zero data uploaded · Ruleset v1.8, 23 checks.<br>This tool flags warning signs; it cannot confirm fraud. Verify independently. Check Karo is not a government body and is not affiliated with any institution.<br>Built for Cosmo Hacks 2026 — Middle &amp; High School division." },
   ur: { tagline: "مشکوک پیغام چسپاں کریں۔ ہم خطرے کی نشانیاں بتائیں گے — انگریزی اور اردو میں، انٹرنیٹ کے بغیر بھی۔",
         placeholder: "مشکوک پیغام یہاں چسپاں کریں...", samples: "نمونہ آزمائیں:", check: "چیک کرو",
         low: "کم خطرہ", lowSub: "کوئی مضبوط نشانی نہیں ملی — پھر بھی خود جانچیں۔",
@@ -280,9 +296,9 @@ const UI = {
         t1: "خطرے کی نشانیاں", t2: "زبانیں، انگریزی + اردو", t3: "ڈیٹا فون سے باہر جاتا ہے",
         msgLabel: "مشکوک پیغام", howTitle: "طریقہ کار", uploadText: "یا پیغام کا اسکرین شاٹ لگائیں۔ متن اسی فون میں پڑھا جائے گا (پہلی بار انٹرنیٹ چاہیے)۔", uploadBtn: "اسکرین شاٹ لگائیں", ocrReading: "اسکرین شاٹ سے متن پڑھا جا رہا ہے...", ocrDone: "متن نکل آیا۔ اوپر دیکھ کر جانچیں۔", ocrFail: "اس تصویر سے متن نہیں پڑھا جا سکا۔ پیغام خود چسپاں کریں۔",
         s1: "موصول ہونے والا پیغام چسپاں کریں — SMS، WhatsApp یا ای میل۔",
-        s2: "Check Karo بیس معلوم فراڈ نمونوں کو انگریزی، رومن اردو اور اردو میں جانچتا ہے۔",
+        s2: "Check Karo تئیس معلوم فراڈ نمونوں کو انگریزی، رومن اردو اور اردو میں جانچتا ہے۔",
         s3: "جواب یا ادائیگی سے پہلے فیصلہ اور اگلا محفوظ قدم پڑھیں۔",
-        footer: "جانچ اسی فون میں ہوتی ہے · کوئی ڈیٹا باہر نہیں جاتا · اصول نامہ v1.7، 20 جانچیں۔<br>یہ آلہ صرف نشانیاں بتاتا ہے، فراڈ کی تصدیق نہیں کرتا۔ خود جانچیں۔ Check Karo کوئی سرکاری ادارہ نہیں اور کسی ادارے سے منسلک نہیں۔<br>Cosmo Hacks 2026 — Middle &amp; High School division." }
+        footer: "جانچ اسی فون میں ہوتی ہے · کوئی ڈیٹا باہر نہیں جاتا · اصول نامہ v1.8، 23 جانچیں۔<br>یہ آلہ صرف نشانیاں بتاتا ہے، فراڈ کی تصدیق نہیں کرتا۔ خود جانچیں۔ Check Karo کوئی سرکاری ادارہ نہیں اور کسی ادارے سے منسلک نہیں۔<br>Cosmo Hacks 2026 — Middle &amp; High School division." }
 };
 
 let lang = "en";
