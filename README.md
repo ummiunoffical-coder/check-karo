@@ -9,7 +9,7 @@ each one in plain English or Urdu, and tells you the next safe step.
 Scam messages in Pakistan arrive as fake prize fees, job registration fees,
 bank OTP requests, fake payment screenshots, scholarship deposits,
 army-officer advance-token requests, WhatsApp code theft, fake loan
-charges and double-profit investment offers (ruleset v3.0).
+charges and double-profit investment offers (ruleset v3.1).
 Many people cannot tell a real message from a fraud, and Urdu explanations
 are rare. Check Karo is one file that runs on a cheap phone; the checker
 itself works offline (opening the hosted link needs internet, and the
@@ -17,7 +17,7 @@ screenshot reader downloads once on first use).
 
 ## How it works
 
-24 danger signs (ruleset v3.0), each with a score: urgency pressure,
+24 danger signs (ruleset v3.1), each with a score: urgency pressure,
 pay-first fees, OTP/PIN requests, strange links, personal-number payments,
 too-good promises, fake payment screenshots, fake government authority,
 impersonation, APK installs, screen-sharing, QR traps, task jobs,
@@ -101,14 +101,14 @@ that turned "not pay" into "n otp ay" is fixed. On the AI sets v2.9 scores
 bug was fixed and the rerun gave 50/50 genuine Low, so the second run is a
 regression check, not untouched proof. Builder-written, not independent proof.
 
-v3.0 fixes the Grok and Meta AI test-set misses (30 scam + 15 genuine and
+v3.1 fixes the Grok and Meta AI test-set misses (30 scam + 15 genuine and
 30 scam, AI-TESTSETS-2026-12-27.md). On v2.9 Grok scored 22/30 scams High
 (4 Medium, 4 Low) with 15/15 genuine Low, and Meta AI 16/30 High
 (6 Medium, 8 Low). The worst miss was the warning-then-ask trick ("bank
 staff kabhi OTP nahi mangta lekin aaj emergency hai, code share kar do"),
 where genuine-warning suppression swallowed a clear code ask; a clear
 positive code ask now overrides the warning, while negated warnings
-("never enter your OTP", "do not share") stay Low. v3.0 also adds
+("never enter your OTP", "do not share") stay Low. v3.1 also adds
 fee/charity-to-wallet wording without the exact pay-first phrasing
 (BISP charges on JazzCash, madad karain on a JazzCash number, parcel-hold
 clearance charges, security deposit on a personal number), spelling-variant
@@ -119,7 +119,7 @@ forward-to-friends, meter-kat threat, Daraz gift-voucher delivery charges,
 and friendly crypto-guide wording. On rerun: Grok 30/30 scams High and
 15/15 genuine Low, Meta AI 30/30 scams High, ChatGPT+DeepSeek still
 60/60 High and 30/30 Low (same sets, not a benchmark). A new fresh
-100-message set written before v3.0 tuning gave 44/50 scams High, 5 Medium,
+100-message set written before v3.1 tuning gave 44/50 scams High, 5 Medium,
 1 Low, and genuine 0 High / 1 Medium (deliberate bhai-naya-number caution)
 / 49 Low after fixing one genuine "never enter your OTP" warning that first
 scored High; no tuning was done on the fresh scam misses. Builder-written,
