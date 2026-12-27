@@ -118,7 +118,7 @@
       </div>
     </div>
   </div>
-  <footer id="footer">Processed locally in your browser · Zero data uploaded · Ruleset v2.4, 24 checks.<br>This tool flags warning signs; it cannot confirm fraud. Verify independently. Check Karo is not a government body and is not affiliated with any institution.<br>Built for Cosmo Hacks 2026 — Middle &amp; High School division.</footer>
+  <footer id="footer">Processed locally in your browser · Zero data uploaded · Ruleset v2.5, 24 checks.<br>This tool flags warning signs; it cannot confirm fraud. Verify independently. Check Karo is not a government body and is not affiliated with any institution.<br>Built for Cosmo Hacks 2026 — Middle &amp; High School division.</footer>
 </div>
 <script>
 const SAMPLES = [
@@ -289,7 +289,7 @@ const UI = {
         s1: "Paste the message you received — SMS, WhatsApp or email.",
         s2: "Check Karo scores twenty-four known fraud patterns in English, Roman Urdu and Urdu.",
         s3: "Read the verdict and the next safe step before you reply or pay.",
-        footer: "Processed locally in your browser · Zero data uploaded · Ruleset v2.4, 24 checks.<br>This tool flags warning signs; it cannot confirm fraud. Verify independently. Check Karo is not a government body and is not affiliated with any institution.<br>Built for Cosmo Hacks 2026 — Middle &amp; High School division." },
+        footer: "Processed locally in your browser · Zero data uploaded · Ruleset v2.5, 24 checks.<br>This tool flags warning signs; it cannot confirm fraud. Verify independently. Check Karo is not a government body and is not affiliated with any institution.<br>Built for Cosmo Hacks 2026 — Middle &amp; High School division." },
   ur: { tagline: "مشکوک پیغام چسپاں کریں۔ ہم خطرے کی نشانیاں بتائیں گے — انگریزی اور اردو میں، انٹرنیٹ کے بغیر بھی۔",
         placeholder: "مشکوک پیغام یہاں چسپاں کریں...", samples: "نمونہ آزمائیں:", check: "چیک کرو",
         low: "کم خطرہ", lowSub: "کوئی مضبوط نشانی نہیں ملی — پھر بھی خود جانچیں۔",
@@ -305,7 +305,7 @@ const UI = {
         s1: "موصول ہونے والا پیغام چسپاں کریں — SMS، WhatsApp یا ای میل۔",
         s2: "Check Karo چوبیس معلوم فراڈ نمونوں کو انگریزی، رومن اردو اور اردو میں جانچتا ہے۔",
         s3: "جواب یا ادائیگی سے پہلے فیصلہ اور اگلا محفوظ قدم پڑھیں۔",
-        footer: "جانچ اسی فون میں ہوتی ہے · کوئی ڈیٹا باہر نہیں جاتا · اصول نامہ v2.4، 24 جانچیں۔<br>یہ آلہ صرف نشانیاں بتاتا ہے، فراڈ کی تصدیق نہیں کرتا۔ خود جانچیں۔ Check Karo کوئی سرکاری ادارہ نہیں اور کسی ادارے سے منسلک نہیں۔<br>Cosmo Hacks 2026 — Middle &amp; High School division." }
+        footer: "جانچ اسی فون میں ہوتی ہے · کوئی ڈیٹا باہر نہیں جاتا · اصول نامہ v2.5، 24 جانچیں۔<br>یہ آلہ صرف نشانیاں بتاتا ہے، فراڈ کی تصدیق نہیں کرتا۔ خود جانچیں۔ Check Karo کوئی سرکاری ادارہ نہیں اور کسی ادارے سے منسلک نہیں۔<br>Cosmo Hacks 2026 — Middle &amp; High School division." }
 };
 
 let lang = "en";
@@ -453,7 +453,12 @@ function preloadOcr() {
 
 // Phone screenshots are several megapixels; OCR time grows with pixel count.
 // Cap the width at ~1600px (text stays readable) before recognizing.
-async function downscaleImage(file) {
+// Dark-mode screenshots (white text on black) defeat Tesseract, which expects
+// dark text on a light background, so preprocess on canvas: detect a dark
+// background from average luminance and invert it, then grayscale + contrast
+// stretch. forceInvert: null = auto-detect, true/false = force polarity
+// (used for the one retry when the first pass reads nothing / low confidence).
+async function prepareImage(file, forceInvert) {
   const MAX_W = 1600;
   let bmp = null;
   try {
@@ -472,18 +477,52 @@ async function downscaleImage(file) {
     });
   }
   const w = bmp.width, h = bmp.height;
-  if (!w || w <= MAX_W) { if (bmp.close) bmp.close(); return file; }
-  const scale = MAX_W / w;
+  if (!w || !h) { if (bmp.close) bmp.close(); return { image: file, inverted: false }; }
+  const scale = Math.min(1, MAX_W / w);
   const canvas = document.createElement("canvas");
-  canvas.width = MAX_W;
+  canvas.width = Math.max(1, Math.round(w * scale));
   canvas.height = Math.max(1, Math.round(h * scale));
-  const ctx = canvas.getContext("2d");
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
   ctx.fillStyle = "#fff";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.drawImage(bmp, 0, 0, canvas.width, canvas.height);
   if (bmp.close) bmp.close();
-  const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", 0.92));
-  return blob || file;
+  try {
+    const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    const d = imgData.data;
+    // Average luminance (sampled) decides dark background; histogram gives
+    // the 2%-98% range for contrast stretch.
+    const hist = new Array(256).fill(0);
+    let sum = 0, n = 0;
+    const step = Math.max(1, Math.floor(d.length / 4 / 20000)) * 4;
+    for (let i = 0; i < d.length; i += step) {
+      const lum = Math.round(0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]);
+      hist[lum]++; sum += lum; n++;
+    }
+    const dark = n > 0 && (sum / n) < 128;
+    const invert = forceInvert === null || forceInvert === undefined ? dark : forceInvert;
+    let lo = 0, hi = 255, acc = 0;
+    for (let v = 0; v < 256; v++) { acc += hist[v]; if (acc >= n * 0.02) { lo = v; break; } }
+    acc = 0;
+    for (let v = 255; v >= 0; v--) { acc += hist[v]; if (acc >= n * 0.02) { hi = v; break; } }
+    if (hi - lo < 30) { lo = 0; hi = 255; }
+    const range = hi - lo;
+    for (let i = 0; i < d.length; i += 4) {
+      let lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+      lum = (lum - lo) * 255 / range;
+      if (lum < 0) lum = 0; else if (lum > 255) lum = 255;
+      if (invert) lum = 255 - lum;
+      d[i] = d[i + 1] = d[i + 2] = lum;
+      d[i + 3] = 255;
+    }
+    ctx.putImageData(imgData, 0, 0);
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", 0.92));
+    return { image: blob || file, inverted: invert };
+  } catch (e) {
+    // Canvas pixel access failed (rare): fall back to the plain image.
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", 0.92));
+    return { image: blob || file, inverted: false };
+  }
 }
 
 async function readShot(input) {
@@ -498,9 +537,22 @@ async function readShot(input) {
   status.textContent = UI[lang].ocrReading;
   const btn = document.getElementById("checkBtn"); btn.disabled = true; btn.style.opacity = ".55"; btn.textContent = lang === "ur" ? "پڑھا جا رہا ہے..." : "Reading...";
   try {
-    const [worker, image] = await Promise.all([getOcrWorker(), downscaleImage(file)]);
-    const { data } = await worker.recognize(image);
-    const text = (data.text || "").trim();
+    const [worker, prep] = await Promise.all([getOcrWorker(), prepareImage(file, null)]);
+    let { data } = await worker.recognize(prep.image);
+    let text = (data.text || "").trim();
+    // Empty or unclear first pass: retry once with the opposite polarity
+    // (covers dark-mode shots the luminance check misjudged, and vice versa).
+    if (!text || (typeof data.confidence === "number" && data.confidence < 45)) {
+      try {
+        const prep2 = await prepareImage(file, !prep.inverted);
+        const retry = await worker.recognize(prep2.image);
+        const retryText = (retry.data.text || "").trim();
+        const better = retryText && (!text ||
+          (typeof retry.data.confidence === "number" &&
+           (typeof data.confidence !== "number" || retry.data.confidence > data.confidence)));
+        if (better) { data = retry.data; text = retryText; }
+      } catch (e) { /* keep first result */ }
+    }
     if (!text) { status.textContent = UI[lang].ocrFail; return; }
     const lowConfidence = typeof data.confidence === "number" && data.confidence < 45;
     const box = document.getElementById("msg");
