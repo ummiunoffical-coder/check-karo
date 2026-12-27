@@ -9,7 +9,7 @@ each one in plain English or Urdu, and tells you the next safe step.
 Scam messages in Pakistan arrive as fake prize fees, job registration fees,
 bank OTP requests, fake payment screenshots, scholarship deposits,
 army-officer advance-token requests, WhatsApp code theft, fake loan
-charges and double-profit investment offers (ruleset v2.3).
+charges and double-profit investment offers (ruleset v2.4).
 Many people cannot tell a real message from a fraud, and Urdu explanations
 are rare. Check Karo is one file that runs on a cheap phone; the checker
 itself works offline (opening the hosted link needs internet, and the
@@ -17,7 +17,7 @@ screenshot reader downloads once on first use).
 
 ## How it works
 
-24 danger signs (ruleset v2.3), each with a score: urgency pressure,
+24 danger signs (ruleset v2.4), each with a score: urgency pressure,
 pay-first fees, OTP/PIN requests, strange links, personal-number payments,
 too-good promises, fake payment screenshots, fake government authority,
 impersonation, APK installs, screen-sharing, QR traps, task jobs,
@@ -51,7 +51,12 @@ cannot confirm fraud.
 Screenshot input: upload an image of the message and the text is extracted
 on-device (Tesseract.js, English + Urdu) into the checker. The OCR reader
 loads from a CDN on first use, so that one feature needs internet once;
-the checker itself remains fully offline.
+the checker itself remains fully offline. v2.4 speeds screenshot reading up:
+the image is downscaled to at most ~1600px wide before OCR, one Tesseract
+worker is created once and reused instead of respawning (and reloading the
+language data) on every upload, and the reader preloads lazily when the
+upload box is hovered/tapped or the page goes idle, so the first upload is
+not a cold start. No detection rules changed in v2.4.
 
 ## Run it
 

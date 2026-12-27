@@ -98,7 +98,7 @@
         <div class="row" id="sampleRow"></div>
       </div>
 
-      <div class="upload">
+      <div class="upload" id="uploadBox">
         <p id="uploadText">Or upload a screenshot of the message. Text is read on this device (reader loads once, needs internet first time).</p>
         <button id="uploadBtn" onclick="document.getElementById('shot').click()">Upload screenshot</button>
         <input type="file" id="shot" accept="image/*" style="display:none" onchange="readShot(this)">
@@ -118,7 +118,7 @@
       </div>
     </div>
   </div>
-  <footer id="footer">Processed locally in your browser · Zero data uploaded · Ruleset v2.3, 24 checks.<br>This tool flags warning signs; it cannot confirm fraud. Verify independently. Check Karo is not a government body and is not affiliated with any institution.<br>Built for Cosmo Hacks 2026 — Middle &amp; High School division.</footer>
+  <footer id="footer">Processed locally in your browser · Zero data uploaded · Ruleset v2.4, 24 checks.<br>This tool flags warning signs; it cannot confirm fraud. Verify independently. Check Karo is not a government body and is not affiliated with any institution.<br>Built for Cosmo Hacks 2026 — Middle &amp; High School division.</footer>
 </div>
 <script>
 const SAMPLES = [
@@ -289,7 +289,7 @@ const UI = {
         s1: "Paste the message you received — SMS, WhatsApp or email.",
         s2: "Check Karo scores twenty-four known fraud patterns in English, Roman Urdu and Urdu.",
         s3: "Read the verdict and the next safe step before you reply or pay.",
-        footer: "Processed locally in your browser · Zero data uploaded · Ruleset v2.3, 24 checks.<br>This tool flags warning signs; it cannot confirm fraud. Verify independently. Check Karo is not a government body and is not affiliated with any institution.<br>Built for Cosmo Hacks 2026 — Middle &amp; High School division." },
+        footer: "Processed locally in your browser · Zero data uploaded · Ruleset v2.4, 24 checks.<br>This tool flags warning signs; it cannot confirm fraud. Verify independently. Check Karo is not a government body and is not affiliated with any institution.<br>Built for Cosmo Hacks 2026 — Middle &amp; High School division." },
   ur: { tagline: "مشکوک پیغام چسپاں کریں۔ ہم خطرے کی نشانیاں بتائیں گے — انگریزی اور اردو میں، انٹرنیٹ کے بغیر بھی۔",
         placeholder: "مشکوک پیغام یہاں چسپاں کریں...", samples: "نمونہ آزمائیں:", check: "چیک کرو",
         low: "کم خطرہ", lowSub: "کوئی مضبوط نشانی نہیں ملی — پھر بھی خود جانچیں۔",
@@ -305,7 +305,7 @@ const UI = {
         s1: "موصول ہونے والا پیغام چسپاں کریں — SMS، WhatsApp یا ای میل۔",
         s2: "Check Karo چوبیس معلوم فراڈ نمونوں کو انگریزی، رومن اردو اور اردو میں جانچتا ہے۔",
         s3: "جواب یا ادائیگی سے پہلے فیصلہ اور اگلا محفوظ قدم پڑھیں۔",
-        footer: "جانچ اسی فون میں ہوتی ہے · کوئی ڈیٹا باہر نہیں جاتا · اصول نامہ v2.3، 24 جانچیں۔<br>یہ آلہ صرف نشانیاں بتاتا ہے، فراڈ کی تصدیق نہیں کرتا۔ خود جانچیں۔ Check Karo کوئی سرکاری ادارہ نہیں اور کسی ادارے سے منسلک نہیں۔<br>Cosmo Hacks 2026 — Middle &amp; High School division." }
+        footer: "جانچ اسی فون میں ہوتی ہے · کوئی ڈیٹا باہر نہیں جاتا · اصول نامہ v2.4، 24 جانچیں۔<br>یہ آلہ صرف نشانیاں بتاتا ہے، فراڈ کی تصدیق نہیں کرتا۔ خود جانچیں۔ Check Karo کوئی سرکاری ادارہ نہیں اور کسی ادارے سے منسلک نہیں۔<br>Cosmo Hacks 2026 — Middle &amp; High School division." }
 };
 
 let lang = "en";
@@ -406,16 +406,84 @@ function check() {
 }
 
 
-let ocrLoaded = false;
+let ocrScriptPromise = null;
+let ocrWorkerPromise = null;
+
 function loadOcr() {
-  return new Promise((resolve, reject) => {
-    if (ocrLoaded && window.Tesseract) return resolve();
-    const sc = document.createElement("script");
-    sc.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
-    sc.onload = () => { ocrLoaded = true; resolve(); };
-    sc.onerror = reject;
-    document.head.appendChild(sc);
-  });
+  if (window.Tesseract) return Promise.resolve();
+  if (!ocrScriptPromise) {
+    ocrScriptPromise = new Promise((resolve, reject) => {
+      const sc = document.createElement("script");
+      sc.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+      sc.onload = resolve;
+      sc.onerror = () => { ocrScriptPromise = null; reject(new Error("ocr script failed")); };
+      document.head.appendChild(sc);
+    });
+  }
+  return ocrScriptPromise;
+}
+
+// One worker, created once and reused. Tesseract.recognize() spawns a fresh
+// worker and reloads the eng+urd language data on every upload, which was
+// most of the wait on a phone.
+function getOcrWorker() {
+  if (!ocrWorkerPromise) {
+    ocrWorkerPromise = loadOcr()
+      .then(() => Tesseract.createWorker("eng+urd", 1, {
+        logger: m => {
+          if (m.status !== "recognizing text") return;
+          const status = document.getElementById("ocrStatus");
+          if (status) status.textContent = UI[lang].ocrReading + " " + Math.round(m.progress * 100) + "%";
+        }
+      }))
+      .catch(e => { ocrWorkerPromise = null; throw e; });
+  }
+  return ocrWorkerPromise;
+}
+
+// Warm the reader up before the first upload so it is not a cold start:
+// on hover/tap/focus of the upload box, or once the page goes idle.
+// Fire-and-forget: never blocks page load or typing.
+let ocrPreloadStarted = false;
+function preloadOcr() {
+  if (ocrPreloadStarted) return;
+  ocrPreloadStarted = true;
+  getOcrWorker().catch(() => { ocrPreloadStarted = false; });
+}
+
+// Phone screenshots are several megapixels; OCR time grows with pixel count.
+// Cap the width at ~1600px (text stays readable) before recognizing.
+async function downscaleImage(file) {
+  const MAX_W = 1600;
+  let bmp = null;
+  try {
+    if (window.createImageBitmap) {
+      try { bmp = await createImageBitmap(file, { imageOrientation: "from-image" }); }
+      catch (e) { bmp = await createImageBitmap(file); }
+    }
+  } catch (e) { bmp = null; }
+  if (!bmp) {
+    bmp = await new Promise((resolve, reject) => {
+      const img = new Image();
+      const url = URL.createObjectURL(file);
+      img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("image load failed")); };
+      img.src = url;
+    });
+  }
+  const w = bmp.width, h = bmp.height;
+  if (!w || w <= MAX_W) { if (bmp.close) bmp.close(); return file; }
+  const scale = MAX_W / w;
+  const canvas = document.createElement("canvas");
+  canvas.width = MAX_W;
+  canvas.height = Math.max(1, Math.round(h * scale));
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#fff";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(bmp, 0, 0, canvas.width, canvas.height);
+  if (bmp.close) bmp.close();
+  const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", 0.92));
+  return blob || file;
 }
 
 async function readShot(input) {
@@ -423,29 +491,46 @@ async function readShot(input) {
   if (!file) return;
   const status = document.getElementById("ocrStatus");
   const preview = document.getElementById("shotPreview");
-  preview.src = URL.createObjectURL(file);
+  if (preview.dataset.url) URL.revokeObjectURL(preview.dataset.url);
+  preview.dataset.url = URL.createObjectURL(file);
+  preview.src = preview.dataset.url;
   preview.style.display = "block";
   status.textContent = UI[lang].ocrReading;
   const btn = document.getElementById("checkBtn"); btn.disabled = true; btn.style.opacity = ".55"; btn.textContent = lang === "ur" ? "پڑھا جا رہا ہے..." : "Reading...";
   try {
-    await loadOcr();
-    const { data } = await Tesseract.recognize(file, "eng+urd", {
-      logger: m => { if (m.status === "recognizing text") status.textContent = UI[lang].ocrReading + " " + Math.round(m.progress * 100) + "%"; }
-    });
+    const [worker, image] = await Promise.all([getOcrWorker(), downscaleImage(file)]);
+    const { data } = await worker.recognize(image);
     const text = (data.text || "").trim();
-    if (text && typeof data.confidence === "number" && data.confidence < 45) { status.textContent = lang === "ur" ? "متن واضح نہیں پڑھا گیا — اس پر اعتماد نہ کریں، اصل پیغام کاپی کر کے پیساں کریں۔" : "Text was not read clearly — do not trust this result, copy and paste the original message."; }
     if (!text) { status.textContent = UI[lang].ocrFail; return; }
+    const lowConfidence = typeof data.confidence === "number" && data.confidence < 45;
     const box = document.getElementById("msg");
     box.value = text;
     document.getElementById("charCount").textContent = text.length;
-    status.textContent = UI[lang].ocrDone;
+    status.textContent = lowConfidence
+      ? (lang === "ur" ? "متن واضح نہیں پڑھا گیا — اس پر اعتماد نہ کریں، اصل پیغام کاپی کر کے پیساں کریں۔" : "Text was not read clearly — do not trust this result, copy and paste the original message.")
+      : UI[lang].ocrDone;
     check();
   } catch (e) {
     status.textContent = UI[lang].ocrFail;
   } finally {
+    input.value = "";
     const b2 = document.getElementById("checkBtn"); b2.disabled = false; b2.style.opacity = "1"; b2.textContent = UI[lang].check;
   }
 }
+
+(function wireOcrPreload() {
+  const box = document.getElementById("uploadBox");
+  if (box) {
+    box.addEventListener("pointerenter", preloadOcr, { passive: true });
+    box.addEventListener("touchstart", preloadOcr, { passive: true });
+    box.addEventListener("focusin", preloadOcr);
+  }
+  const idle = window.requestIdleCallback
+    ? cb => window.requestIdleCallback(cb, { timeout: 6000 })
+    : cb => setTimeout(cb, 4000);
+  if (document.readyState === "complete") idle(preloadOcr);
+  else window.addEventListener("load", () => idle(preloadOcr), { once: true });
+})();
 
 renderSamples();
 </script>
