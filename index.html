@@ -118,7 +118,7 @@
       </div>
     </div>
   </div>
-  <footer id="footer">Processed locally in your browser · Zero data uploaded · Ruleset v2.2, 24 checks.<br>This tool flags warning signs; it cannot confirm fraud. Verify independently. Check Karo is not a government body and is not affiliated with any institution.<br>Built for Cosmo Hacks 2026 — Middle &amp; High School division.</footer>
+  <footer id="footer">Processed locally in your browser · Zero data uploaded · Ruleset v2.3, 24 checks.<br>This tool flags warning signs; it cannot confirm fraud. Verify independently. Check Karo is not a government body and is not affiliated with any institution.<br>Built for Cosmo Hacks 2026 — Middle &amp; High School division.</footer>
 </div>
 <script>
 const SAMPLES = [
@@ -156,27 +156,27 @@ const SIGNS = [
     titleEn: "Pay first", titleUr: "پیشنگی ادائیگی کا مطالبہ",
     bodyEn: "You are asked to pay a fee before receiving anything. Real prizes, jobs and scholarships do not work this way.",
     bodyUr: "کچھ ملنے سے پہلے فیس مانگی جا رہی ہے۔ اصل انعام، نوکری یا وظیفہ اس طرح نہیں ملتا۔",
-    patterns: [/processing fee/i, /(rupay|paisay|raqam)\s*(bhej|bhejo|jama)/i, /(bhej|bhejo|jama karao|jama karo)[^.]{0,25}(rupay|rs\b|paisay)/i, /pehle[^.]{0,25}(fee|rupay|paisay)/i, /customs fee/i, /pay[^.]{0,20}\bfee\b/i, /rupay[^.]{0,20}number (par|pe)/i, /registration fee/i, /security (fee|deposit)/i, /send rs/i, /pay rs[^.]{0,25}(fee|registration|charges)/i, /deposit rs/i, /fee (bhej|send|pay)/i, /advance (token|payment|paisay|rupay)/i, /(token|advance)[^.]{0,25}(bhej|bhejo|dein|do)\b/i, /file charges/i, /charges[^.]{0,25}(bhej|bhejo|jama)/i, /pehle[^.]{0,35}(invest|charges|token|advance|lagao|lagayein|lagana)/i, /\b(lagao|lagayein)\b[^.]{0,30}(activate|account|shuru)/i, /(invest|lagao|lagayein)[^.]{0,35}(double|munafa|profit)/i, /فیس بھیجیں/, /فیس دیں/, /فیس ادا کریں/, /جمع کرائیں/, /رقم بھیجیں/, /ایڈوانس بھیجیں/] },
+    patterns: [/processing fee/i, /(rupay|paisay|raqam)\s*(bhej|bhejo|jama)/i, /(bhej|bhejo|jama karao|jama karo)[^.]{0,25}(rupay|rs\b|paisay)/i, /pehle[^.]{0,25}(fee|rupay|paisay)/i, /customs fee/i, /clearance fee/i, /pay[^.]{0,20}\bfee\b/i, /rupay[^.]{0,20}number (par|pe)/i, /registration fee/i, /security (fee|deposit)/i, /send rs/i, /pay rs[^.]{0,25}(fee|registration|charges)/i, /deposit rs/i, /fee (bhej|send|pay)/i, /advance (token|payment|paisay|rupay)/i, /(token|advance)[^.]{0,25}(bhej|bhejo|dein|do)\b/i, /file charges/i, /charges[^.]{0,25}(bhej|bhejo|jama)/i, /pehle[^.]{0,35}(invest|charges|token|advance|lagao|lagayein|lagana)/i, /\b(lagao|lagayein)\b[^.]{0,30}(activate|account|shuru)/i, /(invest|lagao|lagayein)[^.]{0,35}(double|munafa|profit)/i, /فیس بھیجیں/, /فیس دیں/, /فیس ادا کریں/, /جمع کرائیں/, /رقم بھیجیں/, /ایڈوانس بھیجیں/] },
   { id: "otp", weight: 6,
     titleEn: "OTP, PIN or password", titleUr: "او ٹی پی یا پاس ورڈ",
     bodyEn: "Someone is asking for a secret code. No bank or company ever needs your OTP or PIN.",
     bodyUr: "خفیہ کوڈ مانگا جا رہا ہے۔ کوئی بینک یا کمپنی آپ کا OTP یا PIN کبھی نہیں مانگتی۔",
-    patterns: [/\b(otp|pin|password|code)\b[^.]{0,45}(bhej|bata|share|send|tell|likh|enter|dein|do\b|forward)/i, /(bhej|bata|share|send|tell|likh|enter)[^.]{0,30}\b(otp|pin|password|code)\b/i, /verify[^.]{0,25}\b(pin|otp|code|password)\b/i, /\b(pin|otp)\b[^.]{0,15}\bnow\b/i, /cnic[^.]{0,15}(likho|batao|bhejo)/i, /کوڈ بتائیں/, /کوڈ آیا ہے[^۔]{0,30}بتا/, /جو کوڈ آیا/, /کوڈ[^۔]{0,40}بھیج/, /(card number|card ki tafseel)[^.]{0,30}(bata|bhej|share|dein)/i, /(bata|bhej|share)[^.]{0,30}card number/i, /thumb ?print[^.]{0,35}(confirm|tasdeeq|bhej|dein)/i, /(confirm|tasdeeq)[^.]{0,40}(thumb ?print|cnic|angootha)/i, /angootha/i, /انگوٹھا/, /cnic (ki )?(tasveer|photo|copy)/i, /شناختی کارڈ کی تصویر/, /(whatsapp|wa) code[^.]{0,45}(aage|forward|bhej)/i, /code aage bhej/i, /delivery code[^.]{0,35}(bhej|bata|aage)/i, /confirm[^.]{0,45}(six|6|four|4)?\s*digits/i, /(digits|code)[^.]{0,45}(displayed|shown|app mein|banking app)/i, /(adjustment|request)[^.]{0,40}approve (kar|kar dein|karein|karen)/i, /approve[^.]{0,35}(request|adjustment|payment)[^.]{0,35}(app|wallet|balance)/i, /app khol kar[^.]{0,40}approve/i] },
+    patterns: [/\b(otp|pin|password|code)\b[^.]{0,45}(bhej|bata|share|send|tell|likh|enter|dein|do\b|forward)/i, /(bhej|bata|share|send|tell|likh|enter)[^.]{0,30}\b(otp|pin|password|code)\b/i, /verify[^.]{0,25}\b(pin|otp|code|password)\b/i, /\b(pin|otp)\b[^.]{0,15}\bnow\b/i, /cnic[^.]{0,15}(likho|batao|bhejo)/i, /کوڈ بتائیں/, /کوڈ آیا ہے[^۔]{0,30}بتا/, /جو کوڈ آیا/, /کوڈ[^۔]{0,40}بھیج/, /(card number|card ki tafseel)[^.]{0,30}(bata|bhej|share|dein)/i, /(bata|bhej|share)[^.]{0,30}card number/i, /thumb ?print[^.]{0,35}(confirm|tasdeeq|bhej|dein)/i, /(confirm|tasdeeq)[^.]{0,40}(thumb ?print|cnic|angootha)/i, /angootha/i, /انگوٹھا/, /cnic (ki )?(tasveer|photo|copy)/i, /شناختی کارڈ کی تصویر/, /(whatsapp|wa) code[^.]{0,45}(aage|forward|bhej)/i, /code aage bhej/i, /delivery code[^.]{0,35}(bhej|bata|aage)/i, /confirm[^.]{0,45}(six|6|four|4)?\s*digits/i, /(digits|code)[^.]{0,45}(displayed|shown|app mein|banking app)/i, /(adjustment|request)[^.]{0,40}approve (kar|kar dein|karein|karen)/i, /approve[^.]{0,35}(request|adjustment|payment)[^.]{0,35}(app|wallet|balance)/i, /app khol kar[^.]{0,40}approve/i, /(6|six|4|four) ?digit[^.]{0,45}(type|likh|bata|bhej|yahan)/i, /jo (code|digit)[^.]{0,35}(aaya|aya|mila)[^.]{0,45}(yahan|type|likh|bata|bhej)/i, /(code|digit)[^.]{0,30}yahan (likh|type|bata)/i] },
   { id: "link", weight: 2,
     titleEn: "Strange link", titleUr: "مشکوک لنک",
     bodyEn: "The link does not match the real organisation. Do not open it; type the official address yourself.",
     bodyUr: "لنک اصل ادارے سے میل نہیں کھاتا۔ اسے نہ کھولیں، سرکاری پتہ خود لکھ کر جائیں۔",
-    patterns: [/https?:\/\//i, /link par click/i, /click karo/i, /is link/i, /\b(bit\.ly|tinyurl|t\.co|goo\.gl)\b/i, /click (here|the link)/i, /لنک کھولیں/, /کلک کریں/] },
+    patterns: [/https?:\/\//i, /link par click/i, /click karo/i, /is link/i, /\b(bit\.ly|tinyurl|t\.co|goo\.gl)\b/i, /click (here|the link)/i, /\b[a-z0-9-]+\.(xyz|top|click|site|online|info|live|app|link|icu|buzz)\b/i, /لنک کھولیں/, /کلک کریں/] },
   { id: "personal", weight: 3,
     titleEn: "Personal number for money", titleUr: "ذاتی اکاؤنٹ میں رقم",
     bodyEn: "Money is asked on a personal mobile number instead of an official account.",
     bodyUr: "رقم سرکاری اکاؤنٹ کے بجائے ذاتی موبائل نمبر پر مانگی جا رہی ہے۔",
-    patterns: [/personal account/i, /is number (par|pe)/i, /mere number (par|pe)/i, /on this number/i, /call this number[^.]{0,45}(pay|fee)/i, /(easypaisa|jazzcash)\s+(number|account)\s+(par|pe)\s+(bhej|payment|raqam|paisay)/i, /(raqam|paisay|payment)[^.]{0,30}(easypaisa|jazzcash)\s+(par|number par)/i, /(return|wapis|wapas)[^.]{0,45}(jazzcash|easypaisa) number/i, /ذاتی اکاؤنٹ/, /اس نمبر پر/] },
+    patterns: [/personal account/i, /is number (par|pe)/i, /mere number (par|pe)/i, /on this number/i, /call this number[^.]{0,45}(pay|fee)/i, /(easypaisa|jazzcash)\s+(number|account)\s+(par|pe)\s+(bhej|payment|raqam|paisay)/i, /(raqam|paisay|payment)[^.]{0,30}(easypaisa|jazzcash)\s+(par|number par)/i, /(return|wapis|wapas)[^.]{0,45}(jazzcash|easypaisa) number/i, /(apna|apka) number[^.]{0,35}(bhej|bhejo|likh|dein)/i, /number bhej dein/i, /mera (jazzcash|easypaisa)\b/i, /ذاتی اکاؤنٹ/, /اس نمبر پر/] },
   { id: "toogood", weight: 3,
     titleEn: "Too-good promise", titleUr: "غیر حقیقی وعدہ",
     bodyEn: "The reward is far bigger than anything you did to earn it. That gap is the warning.",
     bodyUr: "انعام اس کام سے کہیں بڑا ہے جو آپ نے کیا ہی نہیں۔ یہی فرق خطرے کی نشانی ہے۔",
-    patterns: [/you (have )?won/i, /mubarak ho[^.]{0,40}(inam|jeet|won|prize|selected)/i, /inam (mila|mil gaya|jeeta)/i, /jeetay hain|jeet gaye/i, /nokri pakki/i, /wazifa approve/i, /selected ho gaye/i, /congratulations[^.]{0,60}(won|prize|selected for (the )?(job|remote|position)|inam|jeet)/i, /congrats[^.]{0,60}(selected|won|prize|job)/i, /lottery/i, /prize/i, /selected for the job/i, /scholarship approved/i, /ghar baithe[^.]{0,35}(kamayein|kamao|kamai)/i, /roz(ana)?\s*\d+[^.]{0,25}(kamayein|kamao)/i, /(paisay|raqam|munafa|profit)[^.]{0,25}double/i, /double[^.]{0,25}(munafa|profit|ho jayenge|ho jayega)/i, /guaranteed (profit|munafa|income)/i, /loan approve/i, /(muft|free)\s+(mobile|phone|data|internet)[^.]{0,35}(mila|payein|offer|jeet|hasil)/i, /points[^.]{0,25}(expire|khatam honay)/i, /مبارک ہو[^۔]{0,40}(انعام|جیت|منتخب)/, /جیتے ہیں/, /منتخب ہو گئے/, /وظیفہ منظور/, /گھر بیٹھے[^۔]{0,35}کمائیں/, /منافع ڈبل/] },
+    patterns: [/you (have )?won/i, /mubarak ho[^.]{0,40}(inam|jeet|won|prize|selected)/i, /inam (mila|mil gaya|jeeta)/i, /jeetay hain|jeet gaye/i, /nokri pakki/i, /wazifa approve/i, /selected ho gaye/i, /congratulations[^.]{0,60}(won|prize|selected for (the )?(job|remote|position)|inam|jeet)/i, /congrats[^.]{0,60}(selected|won|prize|job)/i, /lottery/i, /prize/i, /selected for the job/i, /scholarship approved/i, /ghar baithe[^.]{0,35}(kamayein|kamao|kamai)/i, /roz(ana)?\s*\d+[^.]{0,25}(kamayein|kamao)/i, /(paisay|raqam|munafa|profit)[^.]{0,25}double/i, /double[^.]{0,25}(munafa|profit|ho jayenge|ho jayega)/i, /guaranteed (profit|munafa|income)/i, /loan approve/i, /(muft|free)\s+(mobile|phone|data|internet)[^.]{0,40}(mila|payein|offer|jeet|hasil|sirf|package|claim)/i, /(muft|free)[^.]{0,25}(data|internet)[^.]{0,35}(sirf aaj|package|offer)/i, /points[^.]{0,25}(expire|khatam honay)/i, /مبارک ہو[^۔]{0,40}(انعام|جیت|منتخب)/, /جیتے ہیں/, /منتخب ہو گئے/, /وظیفہ منظور/, /گھر بیٹھے[^۔]{0,35}کمائیں/, /inaam nikal/i, /(return|munafa|profit) guaranteed/i, /guaranteed return/i, /limited seats/i, /investment opportunity/i, /\d+\s*k?\s*(lagao|lagayein)[^.]{0,45}(return|munafa|profit|\d+k)/i, /(lagao|lagayein)[^.]{0,45}return/i, /منافع ڈبل/] },
   { id: "screenshot", weight: 4,
     titleEn: "Fake payment proof", titleUr: "جعلی رسید",
     bodyEn: "A screenshot is not payment. Check your own account balance before sending anything.",
@@ -191,7 +191,7 @@ const SIGNS = [
     titleEn: "Impersonation", titleUr: "کسی اور کا روپ",
     bodyEn: "Someone claiming to be a relative, friend or official is asking for money. Call that person on their known number before sending anything.",
     bodyUr: "کوئی رشتہ دار، دوست یا افسر بن کر رقم مانگ رہا ہے۔ کچھ بھیجنے سے پہلے اس شخص کو اس کے معلوم نمبر پر خود کال کریں۔",
-    patterns: [/main (tumhara|aap ka|tera) (bhai|dost|beta|baap)/i, /(bank|jazzcash|easypaisa|company|office) se bol raha/i, /i am your (brother|friend|son|father|teacher)/i, /new number/i, /mera naya number/i, /main[^.]{0,25}(army officer|fauji|major|captain|colonel)/i, /(army officer|fauji afsar|fauji officer)[^.]{0,25}(hun|hoon|bol raha)/i, /(bete|beti|bhai|behen) ka dost hoon/i, /(phone|mobile) kharab ho gaya/i, /میں تمہارا بھائی/, /نیا نمبر/, /فوجی افسر/] },
+    patterns: [/(main|mein) (tumhara|aap ka|apka|tera) (bhai|dost|beta|baap|behen)/i, /(bank|jazzcash|easypaisa|company|office) se bol raha/i, /i am your (brother|friend|son|father|teacher)/i, /new number/i, /mera naya number/i, /main[^.]{0,25}(army officer|fauji|major|captain|colonel)/i, /(army officer|fauji afsar|fauji officer)[^.]{0,25}(hun|hoon|bol raha)/i, /(bete|beti|bhai|behen) ka dost hoon/i, /(phone|mobile) kharab ho gaya/i, /میں تمہارا بھائی/, /نیا نمبر/, /فوجی افسر/] },
   { id: "apk", weight: 6,
     titleEn: "Install an app / APK", titleUr: "ایپ یا APK انسٹال کروانا",
     bodyEn: "You are told to download or install an app to update an account. Real banks never send APK files. Installing one can give scammers control of your phone.",
@@ -217,11 +217,11 @@ const SIGNS = [
     bodyEn: "A parcel is held, a challan is due, or a tax refund is waiting — pay a small fee first. Verify on the official website yourself.",
     bodyUr: "پارسل رکا ہے، چالان آیا ہے یا ٹیکس ریفنڈ ملا ہے، پہلے چھوٹی فیس دو۔ سرکاری ویب سائٹ پر خود جانچیں۔",
     patterns: [/parcel[^.]{0,35}(ruka|held|customs)/i, /customs (fee|duty)/i, /e.?challan/i, /tax refund[^.]{0,40}(claim|approved|pending|receive|pay|fee|link)/i, /(delivery|parcel) (is )?reserved/i, /reserved your delivery/i, /پارسل رکا/, /چالان ادا/] },
-  { id: "kyc", weight: 3,
+  { id: "kyc", weight: 4,
     titleEn: "Account / SIM will be closed", titleUr: "اکاؤنٹ یا SIM بند ہونے کی دھمکی",
     bodyEn: "Update KYC or verify now or your account, SIM or wallet will be closed. Real providers give notice inside their official app, not by threatening SMS.",
     bodyUr: "KYC اپڈیٹ نہ کیا تو اکاؤنٹ، SIM یا والیٹ بند ہو جائے گا۔ اصل ادارے دھمکی والے SMS نہیں بھیجتے، اطلاع سرکاری ایپ میں دیتے ہیں۔",
-    patterns: [/\bkyc\b/i, /sim (band|block) ho/i, /sim will be (blocked|band|suspended)/i, /wallet (band|block)/i, /account (band|block|suspend) ho (jaye|jayega)/i, /cnic (block|band) ho/i, /شناختی کارڈ بند/, /اکاؤنٹ بند/, /SIM بند/] }
+    patterns: [/\bkyc\b/i, /sim (band|block) ho/i, /sim will be (blocked|band|suspended)/i, /wallet (band|block)/i, /account (band|block|suspend) ho (jaye|jayega)/i, /cnic (block|band) ho/i, /شناختی کارڈ بند/, /اکاؤنٹ بند/, /account (band|block) honay/i, /account will be (closed|blocked|suspended)/i, /card (block|band) ho/i, /(account|card|sim|wallet)[^.]{0,30}(band|block|closed|close|suspend)/i, /SIM بند/] }
 ,
   { id: "secrecy", weight: 3,
     titleEn: "Keep it secret", titleUr: "رازداری کا مطالبہ",
@@ -237,7 +237,7 @@ const SIGNS = [
     titleEn: "Sent by mistake, return it", titleUr: "غلطی سے رقم بھیجی، واپس کریں",
     bodyEn: "Someone claims money was sent to you by mistake and asks you to return it. Check your own balance first; often nothing arrived.",
     bodyUr: "کوئی کہتا ہے رقم غلطی سے آپ کو آ گئی، واپس کر دیں۔ پہلے اپنا بیلنس دیکھیں، اکثر کچھ آیا ہی نہیں ہوتا۔",
-    patterns: [/ghalti se[^.]{0,40}(bhej|chala gaya|aa gaya)/i, /(wapis|wapas) (kar dein|kar do|bhej)/i, /sent[^.]{0,45}by mistake/i, /(ghalti|galti) se[^.]{0,50}(wapis|wapas|return)/i, /entry reverse/i, /payment reconcile nahi/i, /غلطی سے[^۔]{0,40}بھیج/, /واپس کر دیں/] }
+    patterns: [/ghalti se[^.]{0,40}(bhej|chala gaya|aa gaya)/i, /(wapis|wapas) (kar dein|kar do|bhej)/i, /sent[^.]{0,45}by mistake/i, /(ghalti|galti) se[^.]{0,50}(wapis|wapas|return)/i, /entry reverse/i, /payment reconcile nahi/i, /غلطی سے[^۔]{0,40}بھیج/, /(aa gaya|aagaya|aa gayi)[^.]{0,35}(galat|ghalat)/i, /(galat|ghalat)[^.]{0,45}(wapas|wapis|transfer|return)/i, /wapas transfer/i, /(paisay|raqam|amount)[^.]{0,35}(galat|ghalat)[^.]{0,45}(wapas|wapis|bhej)/i, /واپس کر دیں/] }
 ,
   { id: "mule", weight: 6,
     titleEn: "Rent out your account", titleUr: "اپنا اکاؤنٹ کرایے پر دینا",
@@ -255,12 +255,12 @@ const SIGNS = [
     bodyEn: "Donation is asked on a personal wallet in the name of zakat, a madrasa or flood relief. Real foundations collect through official accounts. Verify on their official page first.",
     bodyUr: "زکوٰۃ، مدرسے یا سیلاب ریلیف کے نام پر ذاتی والیٹ میں چندہ مانگا جا رہا ہے۔ اصل فاؤنڈیشن سرکاری اکاؤنٹ سے لیتی ہیں۔ پہلے ان کے سرکاری صفحے سے تصدیق کریں۔",
     patterns: [/(zakat|sadqa|chanda|donation)[^.]{0,45}(bhej|dein|is number)/i, /(madrasa|flood relief|selab)[^.]{0,40}(chanda|donation|madad)/i, /زکوٰۃ[^۔]{0,40}بھیج/, /چندہ بھیجیں/] },
-  { id: "loanapp", weight: 3,
+  { id: "loanapp", weight: 4,
     titleEn: "Loan app blackmail", titleUr: "لون ایپ بلیک میل",
     bodyEn: "Threat to leak contacts or edited photos over a loan. Illegal loan apps do this. Do not pay; report to NCCIA 1799 and SECP.",
     bodyUr: "قرض پر کانٹیکٹس یا ترمیم شدہ تصاویر لیک کرنے کی دھمکی۔ غیر قانونی لون ایپس یہی کرتی ہیں۔ ادائیگی نہ کریں، NCCIA 1799 اور SECP کو رپورٹ کریں۔",
     patterns: [/(contacts|tasaveer|photos)[^.]{0,35}(leak|viral|bhej dein ge)/i, /loan app/i, /تصاویر لیک/, /کانٹیکٹس/] },
-  { id: "fakestore", weight: 2,
+  { id: "fakestore", weight: 3,
     titleEn: "Fake online store", titleUr: "جعلی آن لائن اسٹور",
     bodyEn: "Price far below market, advance payment only, no cash on delivery. That combination is a fake store. Prefer cash on delivery.",
     bodyUr: "قیمت بازار سے بہت کم، صرف ایڈوانس ادائیگی، کیش آن ڈیلیوری نہیں۔ یہ جعلی اسٹور کی پہچان ہے۔ کیش آن ڈیلیوری کو ترجیح دیں۔",
@@ -281,6 +281,7 @@ const UI = {
         high: "High risk", highSub: "Strong danger signs. Do not reply, do not pay.",
         none: "No known danger signs matched this message. That is not a guarantee it is safe — if money or a code is involved, verify through the official app or office yourself.",
         next: "Next step: Do not open the link. Do not share any code. Open the official app or office yourself and check there. To report: NCCIA helpline 1799, or PTA complaint portal / CMS app. If money has gone, call your bank immediately.",
+        firstCheck: "Why this is only a first check: Check Karo flags known danger signs in the wording. A rephrased scam can score lower, and a genuine message can score higher. Verify through the official app or office before you reply or pay.",
         empty: "Could not check: paste the full message first, or tap a sample above. An empty result is not a safe result.",
         brandSub: "Scam Message Checker", heroTitle: "Is this message a scam? Check before you reply.",
         t1: "danger signs checked", t2: "languages, English + Urdu", t3: "data leaves your phone",
@@ -288,7 +289,7 @@ const UI = {
         s1: "Paste the message you received — SMS, WhatsApp or email.",
         s2: "Check Karo scores twenty-four known fraud patterns in English, Roman Urdu and Urdu.",
         s3: "Read the verdict and the next safe step before you reply or pay.",
-        footer: "Processed locally in your browser · Zero data uploaded · Ruleset v2.2, 24 checks.<br>This tool flags warning signs; it cannot confirm fraud. Verify independently. Check Karo is not a government body and is not affiliated with any institution.<br>Built for Cosmo Hacks 2026 — Middle &amp; High School division." },
+        footer: "Processed locally in your browser · Zero data uploaded · Ruleset v2.3, 24 checks.<br>This tool flags warning signs; it cannot confirm fraud. Verify independently. Check Karo is not a government body and is not affiliated with any institution.<br>Built for Cosmo Hacks 2026 — Middle &amp; High School division." },
   ur: { tagline: "مشکوک پیغام چسپاں کریں۔ ہم خطرے کی نشانیاں بتائیں گے — انگریزی اور اردو میں، انٹرنیٹ کے بغیر بھی۔",
         placeholder: "مشکوک پیغام یہاں چسپاں کریں...", samples: "نمونہ آزمائیں:", check: "چیک کرو",
         low: "کم خطرہ", lowSub: "کوئی مضبوط نشانی نہیں ملی — پھر بھی خود جانچیں۔",
@@ -296,6 +297,7 @@ const UI = {
         high: "زیادہ خطرہ", highSub: "مضبوط نشانیاں ہیں۔ جواب نہ دیں، ادائیگی نہ کریں۔",
         none: "اس پیغام میں کوئی جانی پہچانی خطرے کی نشانی نہیں ملی۔ اس کا مطلب یہ نہیں کہ یہ محفوظ ہے — رقم یا کوڈ کا معاملہ ہو تو سرکاری ایپ یا دفتر سے خود تصدیق کریں۔",
         next: "اگلا قدم: لنک نہ کھولیں۔ کوئی کوڈ نہ دیں۔ سرکاری ایپ یا دفتر خود کھول کر وہاں جانچیں۔ شکایت کے لیے NCCIA ہیلپ لائن 1799، یا PTA شکایت پورٹل / CMS ایپ۔ رقم جا چکی ہو تو فوراً بینک کو کال کریں۔",
+        firstCheck: "یہ صرف پہلی جانچ کیوں ہے: Check Karo الفاظ میں معلوم خطرے کی نشانیاں بتاتا ہے۔ بدلے ہوئے الفاظ والا فراڈ کم اسکور کر سکتا ہے اور اصلی پیغام زیادہ بھی۔ جواب یا ادائیگی سے پہلے سرکاری ایپ یا دفتر سے تصدیق کریں۔",
         empty: "چیک نہیں ہو سکا: پہلے پورا پیغام چسپاں کریں، یا اوپر سے نمونہ چنیں۔ خالی نتیجہ محفوظ ہونے کا ثبوت نہیں۔",
         brandSub: "فراڈ پیغام کی جانچ", heroTitle: "کیا یہ پیغام فراڈ ہے؟ جواب دینے سے پہلے جانچیں۔",
         t1: "خطرے کی نشانیاں", t2: "زبانیں، انگریزی + اردو", t3: "ڈیٹا فون سے باہر جاتا ہے",
@@ -303,7 +305,7 @@ const UI = {
         s1: "موصول ہونے والا پیغام چسپاں کریں — SMS، WhatsApp یا ای میل۔",
         s2: "Check Karo چوبیس معلوم فراڈ نمونوں کو انگریزی، رومن اردو اور اردو میں جانچتا ہے۔",
         s3: "جواب یا ادائیگی سے پہلے فیصلہ اور اگلا محفوظ قدم پڑھیں۔",
-        footer: "جانچ اسی فون میں ہوتی ہے · کوئی ڈیٹا باہر نہیں جاتا · اصول نامہ v2.2، 24 جانچیں۔<br>یہ آلہ صرف نشانیاں بتاتا ہے، فراڈ کی تصدیق نہیں کرتا۔ خود جانچیں۔ Check Karo کوئی سرکاری ادارہ نہیں اور کسی ادارے سے منسلک نہیں۔<br>Cosmo Hacks 2026 — Middle &amp; High School division." }
+        footer: "جانچ اسی فون میں ہوتی ہے · کوئی ڈیٹا باہر نہیں جاتا · اصول نامہ v2.3، 24 جانچیں۔<br>یہ آلہ صرف نشانیاں بتاتا ہے، فراڈ کی تصدیق نہیں کرتا۔ خود جانچیں۔ Check Karo کوئی سرکاری ادارہ نہیں اور کسی ادارے سے منسلک نہیں۔<br>Cosmo Hacks 2026 — Middle &amp; High School division." }
 };
 
 let lang = "en";
@@ -398,6 +400,7 @@ function check() {
                 (lang === "ur" ? "پکڑا گیا لفظ: " : "Matched: ") + "<b>" + s.hit.replace(/</g,"&lt;") + "</b></p>" : "") + "</div>";
     }
   }
+  html += '<div class="none">' + UI[lang].firstCheck + "</div>";
   html += '<div class="nextstep">' + UI[lang].next + "</div>";
   box.innerHTML = html;
 }

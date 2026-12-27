@@ -9,7 +9,7 @@ each one in plain English or Urdu, and tells you the next safe step.
 Scam messages in Pakistan arrive as fake prize fees, job registration fees,
 bank OTP requests, fake payment screenshots, scholarship deposits,
 army-officer advance-token requests, WhatsApp code theft, fake loan
-charges and double-profit investment offers (ruleset v2.2).
+charges and double-profit investment offers (ruleset v2.3).
 Many people cannot tell a real message from a fraud, and Urdu explanations
 are rare. Check Karo is one file that runs on a cheap phone; the checker
 itself works offline (opening the hosted link needs internet, and the
@@ -17,7 +17,7 @@ screenshot reader downloads once on first use).
 
 ## How it works
 
-24 danger signs (ruleset v2.2), each with a score: urgency pressure,
+24 danger signs (ruleset v2.3), each with a score: urgency pressure,
 pay-first fees, OTP/PIN requests, strange links, personal-number payments,
 too-good promises, fake payment screenshots, fake government authority,
 impersonation, APK installs, screen-sharing, QR traps, task jobs,
@@ -37,14 +37,14 @@ out of 100.
 
 Measured 27 Dec 2026 (see BENCHMARK-2026-12-27.md,
 BENCHMARK2-2026-12-27.md, AI-REVIEWS-2026-12-27.md and
-BENCHMARK3-2026-12-27.md): frozen v2.0 caught 34/50 scams High, 0 missed Low,
+BENCHMARK3-2026-12-27.md and BENCHMARK4-2026-12-27.md): frozen v2.0 caught 34/50 scams High, 0 missed Low,
 2/50 genuine wrongly High. After v2.1 fixes, a fresh 100-message set gave
 45/50 scams High, 0 missed Low, 0/50 genuine wrongly High. External AI
 break-it messages then exposed soft, polite, keyword-free scams scoring Low;
 v2.2 added a polite confirm/approve sign and related patterns. On that
 break-it set scams went 0 High to 9/10 High, 0 Low. A third fresh
 100-message set on v2.2 gave 41/50 scams High, 1 missed Low, 8 Medium,
-0/50 genuine wrongly High or Medium. Messages were builder-written, so this
+0/50 genuine wrongly High or Medium. Grok review then exposed rephrased wrong-transfer, code-asking without the OTP word, and guaranteed-return investment wording; v2.3 fixed those plus benchmark-3 gaps and added a brief first-check transparency note with every result. A fourth fresh set gave 48/50 scams High, 0 missed Low, 2 Medium, 0/50 genuine wrongly High or Medium. Messages were builder-written, so this
 is a check, not independent proof. The tool flags warning signs only; it
 cannot confirm fraud.
 
