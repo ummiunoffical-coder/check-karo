@@ -9,7 +9,7 @@ each one in plain English or Urdu, and tells you the next safe step.
 Scam messages in Pakistan arrive as fake prize fees, job registration fees,
 bank OTP requests, fake payment screenshots, scholarship deposits,
 army-officer advance-token requests, WhatsApp code theft, fake loan
-charges and double-profit investment offers (ruleset v2.8).
+charges and double-profit investment offers (ruleset v3.0).
 Many people cannot tell a real message from a fraud, and Urdu explanations
 are rare. Check Karo is one file that runs on a cheap phone; the checker
 itself works offline (opening the hosted link needs internet, and the
@@ -17,7 +17,7 @@ screenshot reader downloads once on first use).
 
 ## How it works
 
-24 danger signs (ruleset v2.8), each with a score: urgency pressure,
+24 danger signs (ruleset v3.0), each with a score: urgency pressure,
 pay-first fees, OTP/PIN requests, strange links, personal-number payments,
 too-good promises, fake payment screenshots, fake government authority,
 impersonation, APK installs, screen-sharing, QR traps, task jobs,
@@ -75,3 +75,52 @@ for fraud-sign, wording and design reviews. The project idea, scam patterns
 and Urdu wording direction are the entrant's. v2.7 dampens genuine official-domain promos (found on Umair's real Telenor free-data SMS, which scored Medium from too-good wording plus the link): if every link in the message is on the official-domain list and no strong sign fired (code-asking, pay-first, personal number, KYC/threat, APK/screen-share/QR/account-rental, impersonation, soft-ask and similar), the link sign is dropped and the score is capped at Low. A fake brand domain, any non-official or shortener link alongside, or a muft/free lure with no official link still flags as before.
 
 v2.8 fixes weaknesses from a fresh AI critique (AI-WEAKNESS-2026-12-27.md): polite data harvesting (reply with the last six digits / account holder name to complete a profile record), soft scholarship fees (allocation reserved, transfer to a designated wallet for documentation), parcel ruk gaya wording, selected-for-a-special-offer and rupay-advance-dena-hoga phrasing, and fake-payment screenshot context (screenshot offered as payment confirmation now reaches High alone; a bare screenshot mention does not). Genuine school records updates, scholarship notices without payment, and parcel-dispatched messages stay Low; bringing a CNIC copy to an office no longer flags, while sending one does. The 6 AI break-it messages went from 2 High / 2 Medium / 2 Low to 6/6 High. A fifth fresh 100-message set gave 44/50 scams High, 1 missed Low, 5 Medium, 0/50 genuine wrongly High or Medium, safety-warnings 6/6 Low. Builder-written, not independent proof.
+
+v2.9 is a major fix from two external AI test sets (ChatGPT and DeepSeek,
+30 scam + 15 genuine each, AI-TESTSETS-2026-12-27.md). On v2.8 those sets
+scored only 22/60 scams High, 18 Medium, 20 Low, with 1/30 genuine wrongly
+High (a genuine BISP "do not pay any fee" notice). v2.9 adds CNIC/data-harvest
+asking (CNIC/ID-card/bank/card details sent, submitted or replied with;
+updating customer database), fee-to-personal-number/wallet wording variants,
+charity donation to a personal Easypaisa/JazzCash number, Urdu bijli
+disconnect threats, relative/purana-number impersonation, security-app
+install, refund-confirm-wallet-details, subsidy/relief/recruitment fees,
+crypto fixed-return and typing-job daily-earning lures, and parcel-customs
+pay asks. Two structural changes: a pay-first/too-good/charity/task sign
+together with a concrete amount, personal mobile number, wallet name or
+invest/lagao wording now reaches High on its own (single-sign Medium fix),
+and a soft-ask that actually requests CNIC/bank/card/identity details gets a
+data-harvest boost. Negation is handled the other way too: "do not pay any
+fee", "no payment is requested" and official-channel bill payment stay Low,
+completed-transaction receipts stay Low, and negated code warnings ("never
+enter your OTP", "apna PIN kisi ko na batain") stay Low. A normalize bug
+that turned "not pay" into "n otp ay" is fixed. On the AI sets v2.9 scores
+60/60 scams High and 30/30 genuine Low (same sets, not a benchmark). A fresh
+100-message set written before tuning gave 48/50 scams High, 1 Medium,
+1 Low, and exposed two genuine safety warnings scoring High; that negation
+bug was fixed and the rerun gave 50/50 genuine Low, so the second run is a
+regression check, not untouched proof. Builder-written, not independent proof.
+
+v3.0 fixes the Grok and Meta AI test-set misses (30 scam + 15 genuine and
+30 scam, AI-TESTSETS-2026-12-27.md). On v2.9 Grok scored 22/30 scams High
+(4 Medium, 4 Low) with 15/15 genuine Low, and Meta AI 16/30 High
+(6 Medium, 8 Low). The worst miss was the warning-then-ask trick ("bank
+staff kabhi OTP nahi mangta lekin aaj emergency hai, code share kar do"),
+where genuine-warning suppression swallowed a clear code ask; a clear
+positive code ask now overrides the warning, while negated warnings
+("never enter your OTP", "do not share") stay Low. v3.0 also adds
+fee/charity-to-wallet wording without the exact pay-first phrasing
+(BISP charges on JazzCash, madad karain on a JazzCash number, parcel-hold
+clearance charges, security deposit on a personal number), spelling-variant
+normalization (mubrk, inam, nmbr, acount, malomat, jldi), ghar-bethay
+earning and SIM-balance CNIC-reply lures, soft maloomat-update / tasdeeq
+link asks, Urdu-script BISP CNIC-on-link, address-confirm fee, muft-balance
+forward-to-friends, meter-kat threat, Daraz gift-voucher delivery charges,
+and friendly crypto-guide wording. On rerun: Grok 30/30 scams High and
+15/15 genuine Low, Meta AI 30/30 scams High, ChatGPT+DeepSeek still
+60/60 High and 30/30 Low (same sets, not a benchmark). A new fresh
+100-message set written before v3.0 tuning gave 44/50 scams High, 5 Medium,
+1 Low, and genuine 0 High / 1 Medium (deliberate bhai-naya-number caution)
+/ 49 Low after fixing one genuine "never enter your OTP" warning that first
+scored High; no tuning was done on the fresh scam misses. Builder-written,
+not independent proof.
