@@ -9,7 +9,7 @@ each one in plain English or Urdu, and tells you the next safe step.
 Scam messages in Pakistan arrive as fake prize fees, job registration fees,
 bank OTP requests, fake payment screenshots, scholarship deposits,
 army-officer advance-token requests, WhatsApp code theft, fake loan
-charges and double-profit investment offers (ruleset v3.1).
+charges and double-profit investment offers (ruleset v3.2).
 Many people cannot tell a real message from a fraud, and Urdu explanations
 are rare. Check Karo is one file that runs on a cheap phone; the checker
 itself works offline (opening the hosted link needs internet, and the
@@ -17,7 +17,7 @@ screenshot reader downloads once on first use).
 
 ## How it works
 
-24 danger signs (ruleset v3.1), each with a score: urgency pressure,
+24 danger signs (ruleset v3.2), each with a score: urgency pressure,
 pay-first fees, OTP/PIN requests, strange links, personal-number payments,
 too-good promises, fake payment screenshots, fake government authority,
 impersonation, APK installs, screen-sharing, QR traps, task jobs,
@@ -124,3 +124,25 @@ and friendly crypto-guide wording. On rerun: Grok 30/30 scams High and
 / 49 Low after fixing one genuine "never enter your OTP" warning that first
 scored High; no tuning was done on the fresh scam misses. Builder-written,
 not independent proof.
+
+v3.2 adds an official-shortcode guard, a sender check note, and an Urdu
+OCR measurement (OCR-URDU-2026-12-27.md). Sending your CNIC to a real
+official short code is the genuine process — BISP 8171, PTA 668 (SIM
+count), ECP 8300, FBR 9966, NADRA 8009/8400, PTA 667/8484, spam report
+9000, NCCIA 1799, operator helplines 111/310/333/345 — and previously
+read High from the CNIC-ask patterns. The guard requires the code as the
+destination ("8171 par bhejein", "send to 668", Urdu پر بھیجیں, Urdu
+digits normalised) and is cancelled by any fee ask, strange link,
+code/PIN ask, personal 03xx number or other strong sign, so naming an
+official code cannot launder a fee or OTP request. Every result now also
+tells the user to check the sender: genuine BISP only from 8171, bank or
+wallet alerts from the official name/short code, not an ordinary 03xx
+mobile — Check Karo reads wording, not sender identity. Urdu OCR was
+measured on 10 generated screenshots (5 scam, 5 genuine): Naskh-style
+Urdu reads at 89% character accuracy, confidence 82–91, scam 4/5 High
+and genuine 5/5 Low after an Urdu-amount boost fix; Nastaliq reads at
+only 32% character accuracy, confidence 26–65, scam 0/5 High. The
+low-confidence warning threshold therefore rose from 45 to 70, so
+garbled Nastaliq reads warn the user to paste the original message
+instead of silently showing Low. Guards 16/16 Low, shortcode-abuse
+10/10 High, samples 14/14, real-13 unchanged at 5H/7M/1L.

@@ -118,7 +118,7 @@
       </div>
     </div>
   </div>
-  <footer id="footer">Processed locally in your browser · Zero data uploaded · Ruleset v3.1, 24 checks.<br>This tool flags warning signs; it cannot confirm fraud. Verify independently. Check Karo is not a government body and is not affiliated with any institution.<br>Built for Cosmo Hacks 2026 — Middle &amp; High School division.</footer>
+  <footer id="footer">Processed locally in your browser · Zero data uploaded · Ruleset v3.2, 24 checks.<br>This tool flags warning signs; it cannot confirm fraud. Verify independently. Check Karo is not a government body and is not affiliated with any institution.<br>Built for Cosmo Hacks 2026 — Middle &amp; High School division.</footer>
 </div>
 <script>
 const SAMPLES = [
@@ -281,6 +281,7 @@ const UI = {
         high: "High risk", highSub: "Strong danger signs. Do not reply, do not pay.",
         none: "No known danger signs matched this message. That is not a guarantee it is safe — if money or a code is involved, verify through the official app or office yourself.",
         next: "Next step: Do not open the link. Do not share any code. Open the official app or office yourself and check there. To report: NCCIA helpline 1799, or PTA complaint portal / CMS app. If money has gone, call your bank immediately.",
+        sender: "Check the sender too: Check Karo reads the wording, not who sent it. Genuine BISP messages come only from 8171, and bank or wallet alerts come from the bank's official name or short code — not an ordinary 03xx mobile number. If the sender is a personal mobile number, treat the message as suspicious even if the score is Low.",
         firstCheck: "Why this is only a first check: Check Karo flags known danger signs in the wording. A rephrased scam can score lower, and a genuine message can score higher. Verify through the official app or office before you reply or pay.",
         empty: "Could not check: paste the full message first, or tap a sample above. An empty result is not a safe result.",
         brandSub: "Scam Message Checker", heroTitle: "Is this message a scam? Check before you reply.",
@@ -289,7 +290,7 @@ const UI = {
         s1: "Paste the message you received — SMS, WhatsApp or email.",
         s2: "Check Karo scores twenty-four known fraud patterns in English, Roman Urdu and Urdu.",
         s3: "Read the verdict and the next safe step before you reply or pay.",
-        footer: "Processed locally in your browser · Zero data uploaded · Ruleset v3.1, 24 checks.<br>This tool flags warning signs; it cannot confirm fraud. Verify independently. Check Karo is not a government body and is not affiliated with any institution.<br>Built for Cosmo Hacks 2026 — Middle &amp; High School division." },
+        footer: "Processed locally in your browser · Zero data uploaded · Ruleset v3.2, 24 checks.<br>This tool flags warning signs; it cannot confirm fraud. Verify independently. Check Karo is not a government body and is not affiliated with any institution.<br>Built for Cosmo Hacks 2026 — Middle &amp; High School division." },
   ur: { tagline: "مشکوک پیغام چسپاں کریں۔ ہم خطرے کی نشانیاں بتائیں گے — انگریزی اور اردو میں، انٹرنیٹ کے بغیر بھی۔",
         placeholder: "مشکوک پیغام یہاں چسپاں کریں...", samples: "نمونہ آزمائیں:", check: "چیک کرو",
         low: "کم خطرہ", lowSub: "کوئی مضبوط نشانی نہیں ملی — پھر بھی خود جانچیں۔",
@@ -297,6 +298,7 @@ const UI = {
         high: "زیادہ خطرہ", highSub: "مضبوط نشانیاں ہیں۔ جواب نہ دیں، ادائیگی نہ کریں۔",
         none: "اس پیغام میں کوئی جانی پہچانی خطرے کی نشانی نہیں ملی۔ اس کا مطلب یہ نہیں کہ یہ محفوظ ہے — رقم یا کوڈ کا معاملہ ہو تو سرکاری ایپ یا دفتر سے خود تصدیق کریں۔",
         next: "اگلا قدم: لنک نہ کھولیں۔ کوئی کوڈ نہ دیں۔ سرکاری ایپ یا دفتر خود کھول کر وہاں جانچیں۔ شکایت کے لیے NCCIA ہیلپ لائن 1799، یا PTA شکایت پورٹل / CMS ایپ۔ رقم جا چکی ہو تو فوراً بینک کو کال کریں۔",
+        sender: "بھیجنے والے کا نمبر بھی دیکھیں: Check Karo الفاظ جانچتا ہے، بھیجنے والے کو نہیں۔ اصل BISP پیغام صرف 8171 سے آتا ہے، اور بینک یا والیٹ کی اطلاع بینک کے سرکاری نام یا short code سے آتی ہے، عام 03xx موبائل نمبر سے نہیں۔ بھیجنے والا ذاتی موبائل نمبر ہو تو اسکور Low ہونے پر بھی پیغام کو مشکوک سمجھیں۔",
         firstCheck: "یہ صرف پہلی جانچ کیوں ہے: Check Karo الفاظ میں معلوم خطرے کی نشانیاں بتاتا ہے۔ بدلے ہوئے الفاظ والا فراڈ کم اسکور کر سکتا ہے اور اصلی پیغام زیادہ بھی۔ جواب یا ادائیگی سے پہلے سرکاری ایپ یا دفتر سے تصدیق کریں۔",
         empty: "چیک نہیں ہو سکا: پہلے پورا پیغام چسپاں کریں، یا اوپر سے نمونہ چنیں۔ خالی نتیجہ محفوظ ہونے کا ثبوت نہیں۔",
         brandSub: "فراڈ پیغام کی جانچ", heroTitle: "کیا یہ پیغام فراڈ ہے؟ جواب دینے سے پہلے جانچیں۔",
@@ -305,7 +307,7 @@ const UI = {
         s1: "موصول ہونے والا پیغام چسپاں کریں — SMS، WhatsApp یا ای میل۔",
         s2: "Check Karo چوبیس معلوم فراڈ نمونوں کو انگریزی، رومن اردو اور اردو میں جانچتا ہے۔",
         s3: "جواب یا ادائیگی سے پہلے فیصلہ اور اگلا محفوظ قدم پڑھیں۔",
-        footer: "جانچ اسی فون میں ہوتی ہے · کوئی ڈیٹا باہر نہیں جاتا · اصول نامہ v3.1، 24 جانچیں۔<br>یہ آلہ صرف نشانیاں بتاتا ہے، فراڈ کی تصدیق نہیں کرتا۔ خود جانچیں۔ Check Karo کوئی سرکاری ادارہ نہیں اور کسی ادارے سے منسلک نہیں۔<br>Cosmo Hacks 2026 — Middle &amp; High School division." }
+        footer: "جانچ اسی فون میں ہوتی ہے · کوئی ڈیٹا باہر نہیں جاتا · اصول نامہ v3.2، 24 جانچیں۔<br>یہ آلہ صرف نشانیاں بتاتا ہے، فراڈ کی تصدیق نہیں کرتا۔ خود جانچیں۔ Check Karo کوئی سرکاری ادارہ نہیں اور کسی ادارے سے منسلک نہیں۔<br>Cosmo Hacks 2026 — Middle &amp; High School division." }
 };
 
 let lang = "en";
@@ -338,7 +340,9 @@ function renderSamples() {
 }
 
 function normalize(t) {
-  return t.replace(/[\u200B-\u200F\uFEFF]/g, "")
+  return t.replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+          .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
+          .replace(/[\u200B-\u200F\uFEFF]/g, "")
           .replace(/ي/g, "ی").replace(/ك/g, "ک").replace(/ة/g, "ہ")
           .replace(/\bo[\s.]*t[\s.]*p\b/gi, "otp").replace(/0tp/gi, "otp").replace(/او ٹی پی/g, "otp")
           .replace(/pa\$\$word/gi, "password")
@@ -445,7 +449,8 @@ function analyze(text) {
   // lure alone stays where it was.
   if (found.some(s => ["payfirst","toogood","charity","taskjob"].includes(s.id)) &&
       (/(rs\.?|rupay|pkr|paisay)\s*[\d,]+/i.test(norm) || /\b(invest|lagao|lagayein)\b/i.test(norm) || /\b03\d{2}[-\s]?\d{7}\b/.test(norm) ||
-       /(easypaisa|jazzcash)/i.test(norm) || /\d[\d,]*\s*(rupay|paisay|hazar)/i.test(norm) || /(fee|charges|deposit|advance)\s*[\d,]+/i.test(norm))) score += 3;
+       /(easypaisa|jazzcash)/i.test(norm) || /\d[\d,]*\s*(rupay|paisay|hazar)/i.test(norm) || /(fee|charges|deposit|advance)\s*[\d,]+/i.test(norm) ||
+       /(روپے|رقم|پیسے|ایزی پیسہ|جیز کیش|کسٹم|چالان)/.test(norm) || /\b(customs|challan)\b/i.test(norm))) score += 3;
   // Data-harvest boost: soft-ask wording that actually requests CNIC / bank /
   // card / identity details is a complete harvesting ask on its own.
   if (found.some(s => s.id === "softask") &&
@@ -465,6 +470,35 @@ function analyze(text) {
     const li = found.findIndex(s => s.id === "link");
     if (li >= 0) { score -= found[li].weight; found.splice(li, 1); }
     if (score > 2) score = 2;
+  }
+  // Official-shortcode guard: sending your CNIC to a real official short
+  // code is the genuine process (BISP 8171, PTA 668 SIM count, ECP 8300,
+  // FBR 9966, NADRA 8009/8400, PTA 667/8484, spam report 9000, NCCIA 1799,
+  // operator helplines 111/310/333/345). That ask alone must not read High.
+  // The guard needs the code as the DESTINATION (8171 par bhejein / send to
+  // 668 / dial 111) — merely claiming "8171 se" is not enough — and it is
+  // cancelled by any fee ask, strange link, code/PIN ask, personal 03xx
+  // number, or other strong sign, so a scammer cannot launder a fee or OTP
+  // request by naming an official code.
+  const shortCodes = "(?:8171|668|667|8484|8300|9966|8009|8400|9000|1799|111|310|333|345)";
+  const shortcodeDestination =
+    new RegExp("\\b" + shortCodes + "\\s*(par|pe|per|ko)\\b", "i").test(norm) ||
+    new RegExp("\\b(par|pe|per|ko|to|at|on)\\s*" + shortCodes + "\\b", "i").test(norm) ||
+    new RegExp("\\b(send|sms|bhej|bhejein|bhejo|call|dial|rabta|message)\\b[^.]{0,45}\\b" + shortCodes + "\\b", "i").test(norm) ||
+    new RegExp("\\b" + shortCodes + "\\s*(پر|کو)").test(norm) ||
+    new RegExp("(بھیجیں|بھیج|کال کریں|رابطہ کریں)[^۔]{0,45}\\b" + shortCodes + "\\b").test(norm);
+  const guardOverride =
+    found.some(s => ["payfirst","personal","otp","apk","screenshare","qr","mule",
+                     "impersonation","wrongtransfer","secrecy","screenshot",
+                     "charity","fakestore","taskjob","loanapp","parcel"].includes(s.id)) ||
+    hasStrangeLink ||
+    /\b03\d{2}[-\s]?\d{7}\b/.test(norm) ||
+    /\b(otp|pin|password|code)\b[^.]{0,40}\b(bhej|bata|share|send|tell|likh|enter|dein|forward)/i.test(norm);
+  if (shortcodeDestination && !guardOverride) {
+    const dropIds = ["softask","authority","toogood","urgency","callback","kyc","threat","link"];
+    for (let i = found.length - 1; i >= 0; i--)
+      if (dropIds.includes(found[i].id)) found.splice(i, 1);
+    score = Math.min(2, found.reduce((a, s) => a + s.weight, 0));
   }
   const level = score >= 6 ? "high" : score >= 3 ? "medium" : "low";
   return { found, score, level };
@@ -488,6 +522,7 @@ function check() {
                 (lang === "ur" ? "پکڑا گیا لفظ: " : "Matched: ") + "<b>" + s.hit.replace(/</g,"&lt;") + "</b></p>" : "") + "</div>";
     }
   }
+  html += '<div class="none">' + UI[lang].sender + "</div>";
   html += '<div class="none">' + UI[lang].firstCheck + "</div>";
   html += '<div class="nextstep">' + UI[lang].next + "</div>";
   box.innerHTML = html;
@@ -642,7 +677,10 @@ async function readShot(input) {
       } catch (e) { /* keep first result */ }
     }
     if (!text) { status.textContent = UI[lang].ocrFail; return; }
-    const lowConfidence = typeof data.confidence === "number" && data.confidence < 45;
+    // Measured 27 Dec 2026: Urdu Nastaliq screenshots OCR at confidence
+    // 26-65 with garbled key words (scams read Low), while Naskh/English
+    // read at 82-91. Warn below 70 so a garbled read is never trusted.
+    const lowConfidence = typeof data.confidence === "number" && data.confidence < 70;
     const box = document.getElementById("msg");
     box.value = text;
     document.getElementById("charCount").textContent = text.length;
