@@ -9,20 +9,37 @@ each one in plain English or Urdu, and tells you the next safe step.
 Scam messages in Pakistan arrive as fake prize fees, job registration fees,
 bank OTP requests, fake payment screenshots, scholarship deposits,
 army-officer advance-token requests, WhatsApp code theft, fake loan
-charges and double-profit investment offers (ruleset v2.0).
+charges and double-profit investment offers (ruleset v2.1).
 Many people cannot tell a real message from a fraud, and Urdu explanations
-are rare. Check Karo works fully offline in one file, so it runs on a cheap
-phone with no internet.
+are rare. Check Karo is one file that runs on a cheap phone; the checker
+itself works offline (opening the hosted link needs internet, and the
+screenshot reader downloads once on first use).
 
 ## How it works
 
-Nine danger signs, each with a score: urgency pressure, pay-first fees,
-OTP/PIN requests, strange links, personal-number payments, too-good
-promises, fake payment screenshots, fake government authority, and
-impersonation of a relative or official. Keywords are matched in English,
-Roman Urdu and Urdu script. Total score gives a Low / Medium / High verdict
-with a score out of 100. The tool flags warning signs only; it cannot
-confirm fraud.
+23 danger signs (ruleset v2.1), each with a score: urgency pressure,
+pay-first fees, OTP/PIN requests, strange links, personal-number payments,
+too-good promises, fake payment screenshots, fake government authority,
+impersonation, APK installs, screen-sharing, QR traps, task jobs,
+parcel/challan/refund lures, account-closure threats, secrecy demands,
+arrest threats, wrong-transfer returns, account rental, reply/callback
+traps, fake charity, loan-app blackmail and fake online stores. Text is
+normalized first, then patterns are matched in English, Roman Urdu and Urdu
+script, and the matched word is shown under each sign. A real bank OTP
+message (it gives you a code) reads Low; a message asking for your code
+reads High. Single strong signs (code/PIN asking, call-forwarding codes, QR-to-receive,
+screen-sharing, APK installs, account rental) reach High on their own.
+Genuine bank safety warnings ("never share your PIN", "bank kabhi OTP nahi
+mangta") and genuine wallet alerts read Low: warning/negation context is
+recognised unless the message itself asks you to send the code to the sender.
+Total score gives a Low / Medium / High verdict with a score
+out of 100.
+
+Measured 27 Dec 2026 (see BENCHMARK-2026-12-27.md and
+BENCHMARK2-2026-12-27.md): frozen v2.0 caught 34/50 scams High, 0 missed Low,
+2/50 genuine wrongly High. After v2.1 fixes, a fresh 100-message set gave
+45/50 scams High, 0 missed Low, 0/50 genuine wrongly High. Messages were
+builder-written, so this is a check, not independent proof. The tool flags warning signs only; it cannot confirm fraud.
 
 Screenshot input: upload an image of the message and the text is extracted
 on-device (Tesseract.js, English + Urdu) into the checker. The OCR reader
@@ -41,6 +58,6 @@ Theme: Tech for Student & Community Life.
 ## AI disclosure
 
 AI tools were used during development, as allowed by the hackathon rules:
-Muse (lead builder), ChatGPT (fraud-sign and wording review) and
-Gemini (design and Urdu wording review). The project idea, scam patterns
+Muse (lead builder), and ChatGPT, Gemini, Grok, DeepSeek, Meta AI and Claude
+for fraud-sign, wording and design reviews. The project idea, scam patterns
 and Urdu wording direction are the entrant's.
