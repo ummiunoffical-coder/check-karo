@@ -9,7 +9,7 @@ each one in plain English or Urdu, and tells you the next safe step.
 Scam messages in Pakistan arrive as fake prize fees, job registration fees,
 bank OTP requests, fake payment screenshots, scholarship deposits,
 army-officer advance-token requests, WhatsApp code theft, fake loan
-charges and double-profit investment offers (ruleset v2.7).
+charges and double-profit investment offers (ruleset v2.8).
 Many people cannot tell a real message from a fraud, and Urdu explanations
 are rare. Check Karo is one file that runs on a cheap phone; the checker
 itself works offline (opening the hosted link needs internet, and the
@@ -17,7 +17,7 @@ screenshot reader downloads once on first use).
 
 ## How it works
 
-24 danger signs (ruleset v2.7), each with a score: urgency pressure,
+24 danger signs (ruleset v2.8), each with a score: urgency pressure,
 pay-first fees, OTP/PIN requests, strange links, personal-number payments,
 too-good promises, fake payment screenshots, fake government authority,
 impersonation, APK installs, screen-sharing, QR traps, task jobs,
@@ -37,7 +37,7 @@ out of 100.
 
 Measured 27 Dec 2026 (see BENCHMARK-2026-12-27.md,
 BENCHMARK2-2026-12-27.md, AI-REVIEWS-2026-12-27.md and
-BENCHMARK3-2026-12-27.md and BENCHMARK4-2026-12-27.md): frozen v2.0 caught 34/50 scams High, 0 missed Low,
+BENCHMARK3-2026-12-27.md, BENCHMARK4-2026-12-27.md and BENCHMARK5-2026-12-27.md): frozen v2.0 caught 34/50 scams High, 0 missed Low,
 2/50 genuine wrongly High. After v2.1 fixes, a fresh 100-message set gave
 45/50 scams High, 0 missed Low, 0/50 genuine wrongly High. External AI
 break-it messages then exposed soft, polite, keyword-free scams scoring Low;
@@ -73,3 +73,5 @@ AI tools were used during development, as allowed by the hackathon rules:
 Muse (lead builder), and ChatGPT, Gemini, Grok, DeepSeek, Meta AI and Claude
 for fraud-sign, wording and design reviews. The project idea, scam patterns
 and Urdu wording direction are the entrant's. v2.7 dampens genuine official-domain promos (found on Umair's real Telenor free-data SMS, which scored Medium from too-good wording plus the link): if every link in the message is on the official-domain list and no strong sign fired (code-asking, pay-first, personal number, KYC/threat, APK/screen-share/QR/account-rental, impersonation, soft-ask and similar), the link sign is dropped and the score is capped at Low. A fake brand domain, any non-official or shortener link alongside, or a muft/free lure with no official link still flags as before.
+
+v2.8 fixes weaknesses from a fresh AI critique (AI-WEAKNESS-2026-12-27.md): polite data harvesting (reply with the last six digits / account holder name to complete a profile record), soft scholarship fees (allocation reserved, transfer to a designated wallet for documentation), parcel ruk gaya wording, selected-for-a-special-offer and rupay-advance-dena-hoga phrasing, and fake-payment screenshot context (screenshot offered as payment confirmation now reaches High alone; a bare screenshot mention does not). Genuine school records updates, scholarship notices without payment, and parcel-dispatched messages stay Low; bringing a CNIC copy to an office no longer flags, while sending one does. The 6 AI break-it messages went from 2 High / 2 Medium / 2 Low to 6/6 High. A fifth fresh 100-message set gave 44/50 scams High, 1 missed Low, 5 Medium, 0/50 genuine wrongly High or Medium, safety-warnings 6/6 Low. Builder-written, not independent proof.
