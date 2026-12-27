@@ -118,7 +118,7 @@
       </div>
     </div>
   </div>
-  <footer id="footer">Processed locally in your browser · Zero data uploaded · Ruleset v2.6, 24 checks.<br>This tool flags warning signs; it cannot confirm fraud. Verify independently. Check Karo is not a government body and is not affiliated with any institution.<br>Built for Cosmo Hacks 2026 — Middle &amp; High School division.</footer>
+  <footer id="footer">Processed locally in your browser · Zero data uploaded · Ruleset v2.7, 24 checks.<br>This tool flags warning signs; it cannot confirm fraud. Verify independently. Check Karo is not a government body and is not affiliated with any institution.<br>Built for Cosmo Hacks 2026 — Middle &amp; High School division.</footer>
 </div>
 <script>
 const SAMPLES = [
@@ -289,7 +289,7 @@ const UI = {
         s1: "Paste the message you received — SMS, WhatsApp or email.",
         s2: "Check Karo scores twenty-four known fraud patterns in English, Roman Urdu and Urdu.",
         s3: "Read the verdict and the next safe step before you reply or pay.",
-        footer: "Processed locally in your browser · Zero data uploaded · Ruleset v2.6, 24 checks.<br>This tool flags warning signs; it cannot confirm fraud. Verify independently. Check Karo is not a government body and is not affiliated with any institution.<br>Built for Cosmo Hacks 2026 — Middle &amp; High School division." },
+        footer: "Processed locally in your browser · Zero data uploaded · Ruleset v2.7, 24 checks.<br>This tool flags warning signs; it cannot confirm fraud. Verify independently. Check Karo is not a government body and is not affiliated with any institution.<br>Built for Cosmo Hacks 2026 — Middle &amp; High School division." },
   ur: { tagline: "مشکوک پیغام چسپاں کریں۔ ہم خطرے کی نشانیاں بتائیں گے — انگریزی اور اردو میں، انٹرنیٹ کے بغیر بھی۔",
         placeholder: "مشکوک پیغام یہاں چسپاں کریں...", samples: "نمونہ آزمائیں:", check: "چیک کرو",
         low: "کم خطرہ", lowSub: "کوئی مضبوط نشانی نہیں ملی — پھر بھی خود جانچیں۔",
@@ -305,7 +305,7 @@ const UI = {
         s1: "موصول ہونے والا پیغام چسپاں کریں — SMS، WhatsApp یا ای میل۔",
         s2: "Check Karo چوبیس معلوم فراڈ نمونوں کو انگریزی، رومن اردو اور اردو میں جانچتا ہے۔",
         s3: "جواب یا ادائیگی سے پہلے فیصلہ اور اگلا محفوظ قدم پڑھیں۔",
-        footer: "جانچ اسی فون میں ہوتی ہے · کوئی ڈیٹا باہر نہیں جاتا · اصول نامہ v2.6، 24 جانچیں۔<br>یہ آلہ صرف نشانیاں بتاتا ہے، فراڈ کی تصدیق نہیں کرتا۔ خود جانچیں۔ Check Karo کوئی سرکاری ادارہ نہیں اور کسی ادارے سے منسلک نہیں۔<br>Cosmo Hacks 2026 — Middle &amp; High School division." }
+        footer: "جانچ اسی فون میں ہوتی ہے · کوئی ڈیٹا باہر نہیں جاتا · اصول نامہ v2.7، 24 جانچیں۔<br>یہ آلہ صرف نشانیاں بتاتا ہے، فراڈ کی تصدیق نہیں کرتا۔ خود جانچیں۔ Check Karo کوئی سرکاری ادارہ نہیں اور کسی ادارے سے منسلک نہیں۔<br>Cosmo Hacks 2026 — Middle &amp; High School division." }
 };
 
 let lang = "en";
@@ -370,10 +370,14 @@ function analyze(text) {
   // Match the FULL host first (www.telenor.com.pk, not telenor.com):
   // multi-label hosts ending in a known suffix, longest suffix first so
   // .com.pk/.org.pk/.gov.pk are kept whole instead of truncating at .com.
-  const urls = norm.match(/(?:https?:\/\/)?(?:[a-z0-9-]+\.)+(?:com\.pk|org\.pk|gov\.pk|net\.pk|edu\.pk|pk|com|net|org|xyz|top|click|site|online|info|live|app|link|icu|buzz)\b(?:[/?#][^\s]*)?/gi) || [];
+  const urls = (norm.match(/(?:https?:\/\/)?(?:[a-z0-9-]+\.)+(?:com\.pk|org\.pk|gov\.pk|net\.pk|edu\.pk|pk|com|net|org|xyz|top|click|site|online|info|live|app|link|icu|buzz)\b(?:[/?#][^\s]*)?/gi) || [])
+    // Any explicit http(s) host counts too (shorteners like bit.ly, odd
+    // suffixes), so an official link cannot launder a second strange link.
+    .concat(norm.match(/https?:\/\/[^\s/]+/gi) || []);
   const brands = ["easypaisa","jazzcash","meezan","hbl","ubl","mcb","nadra","bisp","fbr","daraz","telenor","jazz","zong"];
   const official = ["easypaisa.com.pk","jazzcash.com.pk","meezanbank.com","hbl.com","ubldigital.com","mcb.com.pk","nadra.gov.pk","bisp.gov.pk","fbr.gov.pk","daraz.pk","telenor.com.pk","jazz.com.pk","zong.com.pk"];
   const seenHosts = new Set();
+  const hostOfficial = [];
   for (const u of urls) {
     const host = u.replace(/^https?:\/\//i,"").split(/[/?#]/)[0].split("@").pop().split(":")[0]
                   .toLowerCase().replace(/^www\./,"").replace(/\.+$/,"");
@@ -381,6 +385,7 @@ function analyze(text) {
     seenHosts.add(host);
     const brandHit = brands.some(b => host.includes(b));
     const isOfficial = official.some(o => host === o || host.endsWith("." + o));
+    hostOfficial.push(isOfficial);
     if (brandHit && !isOfficial) {
       // Brand in a non-official domain (incl. telenor.com — Pakistan's
       // official is telenor.com.pk) is a strange link on its own: make
@@ -392,6 +397,23 @@ function analyze(text) {
       }
       score += 4;
     }
+  }
+  // Official-domain promo dampening: genuine operator/bank promos say
+  // "free data / inaam jeetein, claim in the app" and link to their real
+  // domain. If EVERY extracted host is on the official list and no strong
+  // sign fired (code-asking, pay-first, personal number, KYC/threat,
+  // install/screen-share/QR/mule, impersonation, soft-ask, etc.), the link
+  // is not strange and the lure wording is normal marketing: drop the link
+  // sign and cap the score at Low. A fake brand domain, a non-official
+  // link, or a muft lure with no official link is unaffected.
+  const strongIds = ["otp","apk","screenshare","qr","mule","payfirst","personal",
+                     "kyc","threat","softask","impersonation","wrongtransfer",
+                     "loanapp","secrecy","screenshot","charity","fakestore","taskjob"];
+  const onlyOfficialLinks = hostOfficial.length > 0 && hostOfficial.every(Boolean);
+  if (onlyOfficialLinks && !found.some(s => strongIds.includes(s.id))) {
+    const li = found.findIndex(s => s.id === "link");
+    if (li >= 0) { score -= found[li].weight; found.splice(li, 1); }
+    if (score > 2) score = 2;
   }
   const level = score >= 6 ? "high" : score >= 3 ? "medium" : "low";
   return { found, score, level };

@@ -9,7 +9,7 @@ each one in plain English or Urdu, and tells you the next safe step.
 Scam messages in Pakistan arrive as fake prize fees, job registration fees,
 bank OTP requests, fake payment screenshots, scholarship deposits,
 army-officer advance-token requests, WhatsApp code theft, fake loan
-charges and double-profit investment offers (ruleset v2.6).
+charges and double-profit investment offers (ruleset v2.7).
 Many people cannot tell a real message from a fraud, and Urdu explanations
 are rare. Check Karo is one file that runs on a cheap phone; the checker
 itself works offline (opening the hosted link needs internet, and the
@@ -17,7 +17,7 @@ screenshot reader downloads once on first use).
 
 ## How it works
 
-24 danger signs (ruleset v2.6), each with a score: urgency pressure,
+24 danger signs (ruleset v2.7), each with a score: urgency pressure,
 pay-first fees, OTP/PIN requests, strange links, personal-number payments,
 too-good promises, fake payment screenshots, fake government authority,
 impersonation, APK installs, screen-sharing, QR traps, task jobs,
@@ -72,4 +72,4 @@ Theme: Tech for Student & Community Life.
 AI tools were used during development, as allowed by the hackathon rules:
 Muse (lead builder), and ChatGPT, Gemini, Grok, DeepSeek, Meta AI and Claude
 for fraud-sign, wording and design reviews. The project idea, scam patterns
-and Urdu wording direction are the entrant's.
+and Urdu wording direction are the entrant's. v2.7 dampens genuine official-domain promos (found on Umair's real Telenor free-data SMS, which scored Medium from too-good wording plus the link): if every link in the message is on the official-domain list and no strong sign fired (code-asking, pay-first, personal number, KYC/threat, APK/screen-share/QR/account-rental, impersonation, soft-ask and similar), the link sign is dropped and the score is capped at Low. A fake brand domain, any non-official or shortener link alongside, or a muft/free lure with no official link still flags as before.
