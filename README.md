@@ -9,7 +9,7 @@ each one in plain English or Urdu, and tells you the next safe step.
 Scam messages in Pakistan arrive as fake prize fees, job registration fees,
 bank OTP requests, fake payment screenshots, scholarship deposits,
 army-officer advance-token requests, WhatsApp code theft, fake loan
-charges and double-profit investment offers (ruleset v2.1).
+charges and double-profit investment offers (ruleset v2.2).
 Many people cannot tell a real message from a fraud, and Urdu explanations
 are rare. Check Karo is one file that runs on a cheap phone; the checker
 itself works offline (opening the hosted link needs internet, and the
@@ -17,13 +17,13 @@ screenshot reader downloads once on first use).
 
 ## How it works
 
-23 danger signs (ruleset v2.1), each with a score: urgency pressure,
+24 danger signs (ruleset v2.2), each with a score: urgency pressure,
 pay-first fees, OTP/PIN requests, strange links, personal-number payments,
 too-good promises, fake payment screenshots, fake government authority,
 impersonation, APK installs, screen-sharing, QR traps, task jobs,
 parcel/challan/refund lures, account-closure threats, secrecy demands,
 arrest threats, wrong-transfer returns, account rental, reply/callback
-traps, fake charity, loan-app blackmail and fake online stores. Text is
+traps, fake charity, loan-app blackmail, fake online stores and polite confirm/approve requests (soft professional wording asking you to confirm identity or details, approve a request, or reverse a payment through a representative). Text is
 normalized first, then patterns are matched in English, Roman Urdu and Urdu
 script, and the matched word is shown under each sign. A real bank OTP
 message (it gives you a code) reads Low; a message asking for your code
@@ -35,11 +35,18 @@ recognised unless the message itself asks you to send the code to the sender.
 Total score gives a Low / Medium / High verdict with a score
 out of 100.
 
-Measured 27 Dec 2026 (see BENCHMARK-2026-12-27.md and
-BENCHMARK2-2026-12-27.md): frozen v2.0 caught 34/50 scams High, 0 missed Low,
+Measured 27 Dec 2026 (see BENCHMARK-2026-12-27.md,
+BENCHMARK2-2026-12-27.md, AI-REVIEWS-2026-12-27.md and
+BENCHMARK3-2026-12-27.md): frozen v2.0 caught 34/50 scams High, 0 missed Low,
 2/50 genuine wrongly High. After v2.1 fixes, a fresh 100-message set gave
-45/50 scams High, 0 missed Low, 0/50 genuine wrongly High. Messages were
-builder-written, so this is a check, not independent proof. The tool flags warning signs only; it cannot confirm fraud.
+45/50 scams High, 0 missed Low, 0/50 genuine wrongly High. External AI
+break-it messages then exposed soft, polite, keyword-free scams scoring Low;
+v2.2 added a polite confirm/approve sign and related patterns. On that
+break-it set scams went 0 High to 9/10 High, 0 Low. A third fresh
+100-message set on v2.2 gave 41/50 scams High, 1 missed Low, 8 Medium,
+0/50 genuine wrongly High or Medium. Messages were builder-written, so this
+is a check, not independent proof. The tool flags warning signs only; it
+cannot confirm fraud.
 
 Screenshot input: upload an image of the message and the text is extracted
 on-device (Tesseract.js, English + Urdu) into the checker. The OCR reader
