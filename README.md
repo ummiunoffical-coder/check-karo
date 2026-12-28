@@ -9,7 +9,8 @@ each one in plain English or Urdu, and tells you the next safe step.
 Scam messages in Pakistan arrive as fake prize fees, job registration fees,
 bank OTP requests, fake payment screenshots, scholarship deposits,
 army-officer advance-token requests, WhatsApp code theft, fake loan
-charges and double-profit investment offers (ruleset v3.3).
+charges, double-profit investment offers, gift-card code requests and
+payment moved outside the app/platform (ruleset v3.4).
 Many people cannot tell a real message from a fraud, and Urdu explanations
 are rare. Check Karo is one file that runs on a cheap phone; the checker
 itself works offline (opening the hosted link needs internet, and the
@@ -17,13 +18,13 @@ screenshot reader downloads once on first use).
 
 ## How it works
 
-24 danger signs (ruleset v3.3), each with a score: urgency pressure,
+26 danger signs (ruleset v3.4), each with a score: urgency pressure,
 pay-first fees, OTP/PIN requests, strange links, personal-number payments,
 too-good promises, fake payment screenshots, fake government authority,
 impersonation, APK installs, screen-sharing, QR traps, task jobs,
 parcel/challan/refund lures, account-closure threats, secrecy demands,
 arrest threats, wrong-transfer returns, account rental, reply/callback
-traps, fake charity, loan-app blackmail, fake online stores and polite confirm/approve requests (soft professional wording asking you to confirm identity or details, approve a request, or reverse a payment through a representative). Text is
+traps, fake charity, loan-app blackmail, fake online stores, polite confirm/approve requests, gift-card purchase/code requests and payment moved off-platform (soft professional wording asking you to confirm identity or details, approve a request, or reverse a payment through a representative). Text is
 normalized first, then patterns are matched in English, Roman Urdu and Urdu
 script, and the matched word is shown under each sign. A real bank OTP
 message (it gives you a code) reads Low; a message asking for your code
@@ -160,3 +161,21 @@ official link cannot launder a fee ask), and the promo now reads Low.
 Samples 14/14 EN+UR, genuine guards 16/16 Low, real-13 reported examples
 unchanged at 5 High / 7 Medium / 1 Low. These three cases were tuned on
 after being seen, so the rerun is a regression check, not proof.
+
+v3.4 (28 Dec 2026) adds two danger signs (26 checks) from a category list
+Umair brought from another AI/repo — employer impersonation asking the
+victim to buy gift cards, and a fake online-sale buyer moving payment
+off-platform. Patterns cover English, Roman Urdu and Urdu script:
+buy gift cards and send codes/photos, pay with/using gift cards, gift
+card khareed kar code bhej do, تحفے کے کارڈ خرید کر کوڈ بھیجیں; pay/deal
+outside the app/platform/OLX/Daraz, bypass platform fee/commission,
+app se bahir payment kar dein, ایپ سے باہر ادائیگی کر دیں. Both signs
+weight 6 (High alone). Genuine warnings describing the same scams
+("never buy gift cards", "do not pay outside the app", "app se bahir
+payment na karein", "ایپ سے باہر ادائیگی نہ کریں", gift-card code kabhi
+na bhejein / نہ بھیجیں) stay Low unless a positive instruction to the
+sender is also present, so warning-then-ask still flags. Tests (actual
+analyze() Node): new scam cases 12/12 High (EN/Roman/Urdu, both signs),
+guards 16/16 Low including the six new warning/sale guards, samples
+14/14 EN+UR, extra variants 9/9 including warning-then-ask and the
+v3.3 human-test cases. Builder-written cases, not independent proof.

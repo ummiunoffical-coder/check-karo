@@ -83,7 +83,7 @@
     <h1 id="heroTitle">Is this message a scam? Check before you reply.</h1>
     <p id="tagline">Paste a suspicious message. We flag the danger signs — in English and Urdu, even offline.</p>
     <div class="trust">
-      <div><b>24</b><span id="t1">danger signs checked</span></div>
+      <div><b>26</b><span id="t1">danger signs checked</span></div>
       <div><b>2</b><span id="t2">languages, English + Urdu</span></div>
       <div><b>0</b><span id="t3">data leaves your phone</span></div>
     </div>
@@ -113,12 +113,12 @@
       <h2 id="howTitle">How it works</h2>
       <div class="steps">
         <div class="step"><b>1</b><p id="s1">Paste the message you received — SMS, WhatsApp or email.</p></div>
-        <div class="step"><b>2</b><p id="s2">Check Karo scores twenty-four known fraud patterns in English, Roman Urdu and Urdu.</p></div>
+        <div class="step"><b>2</b><p id="s2">Check Karo scores twenty-six known fraud patterns in English, Roman Urdu and Urdu.</p></div>
         <div class="step"><b>3</b><p id="s3">Read the verdict and the next safe step before you reply or pay.</p></div>
       </div>
     </div>
   </div>
-  <footer id="footer">Processed locally in your browser · Zero data uploaded · Ruleset v3.3, 24 checks.<br>This tool flags warning signs; it cannot confirm fraud. Verify independently. Check Karo is not a government body and is not affiliated with any institution.<br>Built for Cosmo Hacks 2026 — Middle &amp; High School division.</footer>
+  <footer id="footer">Processed locally in your browser · Zero data uploaded · Ruleset v3.4, 26 checks.<br>This tool flags warning signs; it cannot confirm fraud. Verify independently. Check Karo is not a government body and is not affiliated with any institution.<br>Built for Cosmo Hacks 2026 — Middle &amp; High School division.</footer>
 </div>
 <script>
 const SAMPLES = [
@@ -269,7 +269,17 @@ const SIGNS = [
     titleEn: "Polite confirm / approve request", titleUr: "شائستہ تصدیق یا منظوری کا جال",
     bodyEn: "A polite, professional-sounding message asks you to confirm identity or details, approve a request, or reverse a payment through a representative. Real banks and companies do this inside their official app or office, not through a message. Stop and verify yourself.",
     bodyUr: "شائستہ، پیشہ ورانہ لہجے والا پیغام نمائندے کے ذریعے شناخت یا تفصیل کی تصدیق، درخواست کی منظوری یا ادائیگی واپس کرنے کو کہتا ہے۔ اصل بینک اور کمپنیاں یہ کام سرکاری ایپ یا دفتر میں کرتی ہیں، پیغام سے نہیں۔ رک کر خود تصدیق کریں۔",
-    patterns: [/confirm (your )?(identity|recipient details|details|digits)/i, /confirm[^.]{0,50}(representative|coordinator)/i, /(representative|coordinator)[^.]{0,50}confirm/i, /final processing stage/i, /(adjustment|amount|balance)[^.]{0,35}pending hai/i, /(entry|payment|amount)[^.]{0,35}reverse/i, /reconcile nahi hui/i, /confirmation kar dein/i, /reply yes[^.]{0,40}(reschedule|confirm|delivery)/i, /tasdeeq kar dein[^.]{0,40}(numayanda|representative|number)/i, /شناخت کی تصدیق کریں/, /تفصیل کی تصدیق/, /(updating|update) (our|your) (customer|account|profile) records[^.]{0,90}(reply|send|share|confirm)/i, /complete your (profile|account) record/i, /(reply|send|share)[^.]{0,55}account holder name/i, /account holder name[^.]{0,55}(reply|send|share|confirm)/i, /(documentation|document) process[^.]{0,60}(transfer|pay|send|wallet)/i, /(transfer|pay|send)[^.]{0,60}documentation process/i, /(cnic|id card|shanakhti card|passport copy|bank details|card details|account details|wallet details)[^.]{0,55}(bhej|send|submit|share|whatsapp|likh|dein|do\b|verify|confirm|bata|reply)/i, /(bhej|send|submit|share|reply|likh|dein|give|bata)[^.]{0,55}(cnic|id card|shanakhti card|passport copy|bank details|card details|account details|wallet details|full name)/i, /updating (our|your) customer database/i, /customer database/i, /confirm[^.]{0,45}(wallet|account|bank) details/i, /verify your identity by clicking/i, /shanakhti card number likh/i, /bank tafseel bhej/i, /card number bhej kar tasdeeq/i, /(maloomat|details|information) update kar (dein|do|karein)/i, /apni maloomat[^.]{0,50}(update|darj|bhej|dein|daalo)/i, /maloomat (daalo|darj karein|likho|bhej)/i, /شناختی کارڈ نمبر[^۔]{0,60}(درج|بھیج|لکھ)/, /امداد منظور[\s\S]{0,90}(شناختی|لنک|درج)/, /tasdeeq[\s\S]{0,70}(link|number confirm)/i, /link par[^.]{0,45}(number|maloomat) (confirm|likhein|likh|darj)/i, /number confirm kar dijiye/i, /(cnic|naam aur cnic)[^.]{0,40}reply (karein|karo|kar dein)/i, /shanakhti (card )?number likh/i, /(transaction confirmation|confirmation required|delivery address)[^.]{0,45}(link|click|http)/i] }
+    patterns: [/confirm (your )?(identity|recipient details|details|digits)/i, /confirm[^.]{0,50}(representative|coordinator)/i, /(representative|coordinator)[^.]{0,50}confirm/i, /final processing stage/i, /(adjustment|amount|balance)[^.]{0,35}pending hai/i, /(entry|payment|amount)[^.]{0,35}reverse/i, /reconcile nahi hui/i, /confirmation kar dein/i, /reply yes[^.]{0,40}(reschedule|confirm|delivery)/i, /tasdeeq kar dein[^.]{0,40}(numayanda|representative|number)/i, /شناخت کی تصدیق کریں/, /تفصیل کی تصدیق/, /(updating|update) (our|your) (customer|account|profile) records[^.]{0,90}(reply|send|share|confirm)/i, /complete your (profile|account) record/i, /(reply|send|share)[^.]{0,55}account holder name/i, /account holder name[^.]{0,55}(reply|send|share|confirm)/i, /(documentation|document) process[^.]{0,60}(transfer|pay|send|wallet)/i, /(transfer|pay|send)[^.]{0,60}documentation process/i, /(cnic|id card|shanakhti card|passport copy|bank details|card details|account details|wallet details)[^.]{0,55}(bhej|send|submit|share|whatsapp|likh|dein|do\b|verify|confirm|bata|reply)/i, /(bhej|send|submit|share|reply|likh|dein|give|bata)[^.]{0,55}(cnic|id card|shanakhti card|passport copy|bank details|card details|account details|wallet details|full name)/i, /updating (our|your) customer database/i, /customer database/i, /confirm[^.]{0,45}(wallet|account|bank) details/i, /verify your identity by clicking/i, /shanakhti card number likh/i, /bank tafseel bhej/i, /card number bhej kar tasdeeq/i, /(maloomat|details|information) update kar (dein|do|karein)/i, /apni maloomat[^.]{0,50}(update|darj|bhej|dein|daalo)/i, /maloomat (daalo|darj karein|likho|bhej)/i, /شناختی کارڈ نمبر[^۔]{0,60}(درج|بھیج|لکھ)/, /امداد منظور[\s\S]{0,90}(شناختی|لنک|درج)/, /tasdeeq[\s\S]{0,70}(link|number confirm)/i, /link par[^.]{0,45}(number|maloomat) (confirm|likhein|likh|darj)/i, /number confirm kar dijiye/i, /(cnic|naam aur cnic)[^.]{0,40}reply (karein|karo|kar dein)/i, /shanakhti (card )?number likh/i, /(transaction confirmation|confirmation required|delivery address)[^.]{0,45}(link|click|http)/i] },
+  { id: "giftcard", weight: 6,
+    titleEn: "Buy gift cards and send the codes", titleUr: "تحفے کے کارڈ خرید کر کوڈ بھیجنا",
+    bodyEn: "You are told to buy gift cards and send the codes or photos. No boss, bank, tax office or company takes payment this way; once the code is sent, the money is gone and cannot be traced back.",
+    bodyUr: "تحفے کے کارڈ خرید کر کوڈ یا تصویر بھیجنے کو کہا جا رہا ہے۔ کوئی افسر، بینک، ٹیکس دفتر یا کمپنی اس طرح ادائیگی نہیں لیتی؛ کوڈ جاتے ہی رقم ختم، واپسی کا کوئی راستہ نہیں۔",
+    patterns: [/(buy|purchase|get)[^.]{0,60}gift ?cards?[^.]{0,70}(send|share|photo|code|scratch)/i, /gift ?cards?[^.]{0,60}(send|share)[^.]{0,40}(code|photo|scratch)/i, /(send|share)[^.]{0,45}gift ?card (code|photo)/i, /(pay|payment)[^.]{0,45}(with|using|through|via)[^.]{0,25}gift ?cards?/i, /gift ?cards? se (payment|adaigi|pay)/i, /(payment|adaigi)[^.]{0,35}gift ?cards? se/i, /gift ?card (khareed|kharid|le lo|le lein)[^.]{0,60}(code|photo|tasveer)[^.]{0,35}(bhej|share|likh)/i, /(khareed|kharid)[^.]{0,45}gift ?card[^.]{0,60}(code|photo)[^.]{0,35}(bhej|share)/i, /gift ?card ka (code|scratch code)[^.]{0,35}(bhej|bhejo|bhej dein|likh|share)/i, /(boss|manager|afser|officer)[^.]{0,60}gift ?cards?/i, /تحفے کے کارڈ خرید[^۔]{0,60}(کوڈ|تصویر)[^۔]{0,35}بھیج/, /گفٹ کارڈ خرید[^۔]{0,60}(کوڈ|تصویر)[^۔]{0,35}بھیج/, /گفٹ کارڈ سے ادائیگی/, /تحفے کے کارڈ سے ادائیگی/, /(کوڈ|تصویر)[^۔]{0,35}بھیجیں[^۔]{0,45}(گفٹ کارڈ|تحفے کے کارڈ)/] },
+  { id: "offplatform", weight: 6,
+    titleEn: "Payment outside the app / platform", titleUr: "ایپ یا پلیٹ فارم سے باہر ادائیگی",
+    bodyEn: "The buyer or seller wants payment outside the app or website, often to save commission. Outside the platform there is no buyer protection, no record and no refund. Keep payment inside the official app.",
+    bodyUr: "خریدار یا بیچنے والا ایپ یا ویب سائٹ سے باہر ادائیگی چاہتا ہے، اکثر کمیشن بچانے کے نام پر۔ پلیٹ فارم سے باہر نہ تحفظ ہے، نہ ریکارڈ، نہ رقم واپسی۔ ادائیگی سرکاری ایپ کے اندر ہی رکھیں۔",
+    patterns: [/(pay|payment|deal|complete)[^.]{0,55}(outside|off)[^.]{0,35}(the )?(app|platform|website|olx|daraz|marketplace)/i, /(outside|off) (the )?(app|platform|website)[^.]{0,55}(pay|payment|deal)/i, /move[^.]{0,45}payment[^.]{0,35}(off|outside)/i, /bypass[^.]{0,45}(platform|app)[^.]{0,35}(fee|commission|payment)/i, /(avoid|save)[^.]{0,35}(platform fee|commission)[^.]{0,60}(pay|payment|direct)/i, /(app|platform|website|olx|daraz|marketplace) se bahir[^.]{0,55}(payment|deal|adaigi|raqam|paisay)/i, /(payment|deal|adaigi|raqam)[^.]{0,45}(app|platform|website|olx|daraz) se bahir/i, /commission bachan[^.]{0,55}(direct|bahir|payment)/i, /(platform|app) ki (fee|commission)[^.]{0,45}(bach|bahir|direct)/i, /ایپ سے باہر ادائیگی/, /پلیٹ فارم سے باہر[^۔]{0,45}(ادائیگی|رقم|بھیج)/, /ویب سائٹ سے باہر[^۔]{0,45}(ادائیگی|رقم)/, /کمیشن بچانے[^۔]{0,55}(ادائیگی|رقم|براہ راست)/] }
 
 ];
 
@@ -288,9 +298,9 @@ const UI = {
         t1: "danger signs checked", t2: "languages, English + Urdu", t3: "data leaves your phone",
         msgLabel: "Suspicious message", howTitle: "How it works", uploadText: "Or upload a screenshot of the message. Text is read on this device (reader loads once, needs internet first time).", uploadBtn: "Upload screenshot", ocrReading: "Reading text from screenshot...", ocrDone: "Text extracted. Review it above, then check.", ocrFail: "Could not read text from this image. Paste the message instead.",
         s1: "Paste the message you received — SMS, WhatsApp or email.",
-        s2: "Check Karo scores twenty-four known fraud patterns in English, Roman Urdu and Urdu.",
+        s2: "Check Karo scores twenty-six known fraud patterns in English, Roman Urdu and Urdu.",
         s3: "Read the verdict and the next safe step before you reply or pay.",
-        footer: "Processed locally in your browser · Zero data uploaded · Ruleset v3.3, 24 checks.<br>This tool flags warning signs; it cannot confirm fraud. Verify independently. Check Karo is not a government body and is not affiliated with any institution.<br>Built for Cosmo Hacks 2026 — Middle &amp; High School division." },
+        footer: "Processed locally in your browser · Zero data uploaded · Ruleset v3.4, 26 checks.<br>This tool flags warning signs; it cannot confirm fraud. Verify independently. Check Karo is not a government body and is not affiliated with any institution.<br>Built for Cosmo Hacks 2026 — Middle &amp; High School division." },
   ur: { tagline: "مشکوک پیغام چسپاں کریں۔ ہم خطرے کی نشانیاں بتائیں گے — انگریزی اور اردو میں، انٹرنیٹ کے بغیر بھی۔",
         placeholder: "مشکوک پیغام یہاں چسپاں کریں...", samples: "نمونہ آزمائیں:", check: "چیک کرو",
         low: "کم خطرہ", lowSub: "کوئی مضبوط نشانی نہیں ملی — پھر بھی خود جانچیں۔",
@@ -305,9 +315,9 @@ const UI = {
         t1: "خطرے کی نشانیاں", t2: "زبانیں، انگریزی + اردو", t3: "ڈیٹا فون سے باہر جاتا ہے",
         msgLabel: "مشکوک پیغام", howTitle: "طریقہ کار", uploadText: "یا پیغام کا اسکرین شاٹ لگائیں۔ متن اسی فون میں پڑھا جائے گا (پہلی بار انٹرنیٹ چاہیے)۔", uploadBtn: "اسکرین شاٹ لگائیں", ocrReading: "اسکرین شاٹ سے متن پڑھا جا رہا ہے...", ocrDone: "متن نکل آیا۔ اوپر دیکھ کر جانچیں۔", ocrFail: "اس تصویر سے متن نہیں پڑھا جا سکا۔ پیغام خود چسپاں کریں۔",
         s1: "موصول ہونے والا پیغام چسپاں کریں — SMS، WhatsApp یا ای میل۔",
-        s2: "Check Karo چوبیس معلوم فراڈ نمونوں کو انگریزی، رومن اردو اور اردو میں جانچتا ہے۔",
+        s2: "Check Karo چھبیس معلوم فراڈ نمونوں کو انگریزی، رومن اردو اور اردو میں جانچتا ہے۔",
         s3: "جواب یا ادائیگی سے پہلے فیصلہ اور اگلا محفوظ قدم پڑھیں۔",
-        footer: "جانچ اسی فون میں ہوتی ہے · کوئی ڈیٹا باہر نہیں جاتا · اصول نامہ v3.3، 24 جانچیں۔<br>یہ آلہ صرف نشانیاں بتاتا ہے، فراڈ کی تصدیق نہیں کرتا۔ خود جانچیں۔ Check Karo کوئی سرکاری ادارہ نہیں اور کسی ادارے سے منسلک نہیں۔<br>Cosmo Hacks 2026 — Middle &amp; High School division." }
+        footer: "جانچ اسی فون میں ہوتی ہے · کوئی ڈیٹا باہر نہیں جاتا · اصول نامہ v3.4، 26 جانچیں۔<br>یہ آلہ صرف نشانیاں بتاتا ہے، فراڈ کی تصدیق نہیں کرتا۔ خود جانچیں۔ Check Karo کوئی سرکاری ادارہ نہیں اور کسی ادارے سے منسلک نہیں۔<br>Cosmo Hacks 2026 — Middle &amp; High School division." }
 };
 
 let lang = "en";
@@ -370,7 +380,7 @@ function analyze(text) {
   // Genuine safety warnings describe the scam ("never share", "bank kabhi nahi mangta",
   // "OTP mange to call band kar dein") — suppress code/secrecy signs unless the message
   // itself explicitly asks the reader to send the code to the sender.
-  const warning = /never (share|ask|tell|enter)|do not enter|do not share|don't share|na batain|na batayein|na dein|na dena|share mat|share na (karein|karo|karna)|nahi mangta|nahi mangega|kabhi[^.]{0,45}nahi|mange to|mangay to|beware|fraud se bachein|hifazati paigham|security alert|کبھی نہیں مانگ|کسی کو نہ بتائیں/i.test(norm);
+  const warning = /never (share|ask|tell|enter)|do not enter|do not share|don't share|na batain|na batayein|na dein|na dena|share mat|share na (karein|karo|karna)|nahi mangta|nahi mangega|kabhi[^.]{0,45}nahi|kabhi na (bhej|bata|dein|karein)|na bhejein|mange to|mangay to|beware|fraud se bachein|hifazati paigham|security alert|کبھی نہیں مانگ|کسی کو نہ بتائیں|نہ بھیجیں|کبھی نہ بھیج/i.test(norm);
   const explicitAsk = /send me|mujhe (bhej|bata)|humein (bhej|bata)|aage bhej|forward (karo|karein|kar dein)|reply (karein|karo|kar dein)|likh kar reply|enter your (pin|password|otp)|apna (pin|password|otp)[^.]{0,35}(bhej|bata|likh)|\b(code|otp|pin|password)\b[^.]{0,35}\b(share kar do|share kar dein|share karein|bata dein|bata do|bhej dein|bhej do)\b|lekin[^.]{0,70}\b(code|otp|pin)\b[^.]{0,40}\b(share|bata|bhej|dein|do)\b/i.test(norm);
   // A negated ask ("never enter your OTP", "apna PIN kisi ko na batain") is a
   // warning, not an ask — unless a separate positive "send me" instruction exists.
@@ -379,6 +389,15 @@ function analyze(text) {
   const otpAsked = explicitAsk && !(negatedAsk && !/send me|mujhe (bhej|bata)|aage bhej|lekin[^.]{0,70}(code|otp|pin)|code share kar (do|dein)/i.test(norm));
   for (const sign of SIGNS) {
     if ((sign.id === "otp" || sign.id === "secrecy" || sign.id === "softask") && (otpGiven || warning) && !otpAsked) continue;
+    // Genuine warnings describe these two scams ("never buy gift cards",
+    // "do not pay outside the app", "app se bahir payment na karein",
+    // "ایپ سے باہر ادائیگی نہ کریں"). Suppress the new signs on warning
+    // wording unless a positive instruction to the sender is also present
+    // ("kar dein / bhej dein / send me the code"), so a
+    // warning-then-ask message still flags.
+    if ((sign.id === "giftcard" || sign.id === "offplatform") &&
+        /(never (buy|pay|send)|do not (buy|pay)|don't (buy|pay)|beware|fraud se bachein|kabhi na (bhej|karein)|na bhejein|na karein|mat karein|mat bhejein|نہ بھیجیں|نہ کریں|مت کریں|کبھی نہ)/i.test(norm) &&
+        !/(kar dein|kar do|bhej dein|bhej do|send me|ادائیگی کر دیں|رقم بھیجیں)/i.test(norm)) continue;
     // Genuine warnings say "do not pay any fee / no payment is requested /
     // do not send money to a personal number" — that is advice, not an ask.
     // Suppress pay-first/personal/charity unless a positive pay-to-sender
@@ -464,7 +483,7 @@ function analyze(text) {
       /(cashback|reward|voucher|claim|delivery address|address (update|confirm)|transaction confirmation|confirmation required|share on whatsapp|forward)/i.test(norm)) score += 4;
   const strongIds = ["otp","apk","screenshare","qr","mule","payfirst","personal",
                      "kyc","threat","softask","impersonation","wrongtransfer",
-                     "loanapp","secrecy","screenshot","charity","fakestore","taskjob"];
+                     "loanapp","secrecy","screenshot","charity","fakestore","taskjob","giftcard","offplatform"];
   const onlyOfficialLinks = hostOfficial.length > 0 && hostOfficial.every(Boolean);
   if (onlyOfficialLinks && !found.some(s => strongIds.includes(s.id))) {
     const li = found.findIndex(s => s.id === "link");
@@ -490,7 +509,7 @@ function analyze(text) {
   const guardOverride =
     found.some(s => ["payfirst","personal","otp","apk","screenshare","qr","mule",
                      "impersonation","wrongtransfer","secrecy","screenshot",
-                     "charity","fakestore","taskjob","loanapp","parcel"].includes(s.id)) ||
+                     "charity","fakestore","taskjob","loanapp","parcel","giftcard","offplatform"].includes(s.id)) ||
     hasStrangeLink ||
     /\b03\d{2}[-\s]?\d{7}\b/.test(norm) ||
     /\b(otp|pin|password|code)\b[^.]{0,40}\b(bhej|bata|share|send|tell|likh|enter|dein|forward)/i.test(norm);
