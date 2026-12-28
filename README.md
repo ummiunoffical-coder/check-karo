@@ -9,7 +9,7 @@ each one in plain English or Urdu, and tells you the next safe step.
 Scam messages in Pakistan arrive as fake prize fees, job registration fees,
 bank OTP requests, fake payment screenshots, scholarship deposits,
 army-officer advance-token requests, WhatsApp code theft, fake loan
-charges and double-profit investment offers (ruleset v3.2).
+charges and double-profit investment offers (ruleset v3.3).
 Many people cannot tell a real message from a fraud, and Urdu explanations
 are rare. Check Karo is one file that runs on a cheap phone; the checker
 itself works offline (opening the hosted link needs internet, and the
@@ -17,7 +17,7 @@ screenshot reader downloads once on first use).
 
 ## How it works
 
-24 danger signs (ruleset v3.2), each with a score: urgency pressure,
+24 danger signs (ruleset v3.3), each with a score: urgency pressure,
 pay-first fees, OTP/PIN requests, strange links, personal-number payments,
 too-good promises, fake payment screenshots, fake government authority,
 impersonation, APK installs, screen-sharing, QR traps, task jobs,
@@ -146,3 +146,17 @@ low-confidence warning threshold therefore rose from 45 to 70, so
 garbled Nastaliq reads warn the user to paste the original message
 instead of silently showing Low. Guards 16/16 Low, shortcode-abuse
 10/10 High, samples 14/14, real-13 unchanged at 5H/7M/1L.
+
+v3.3 (28 Dec 2026) fixes the first real human-test misses
+(HUMAN-TEST-2026-12-28.md): a Dubai/Zam Zam gift callback to a personal
+WhatsApp number read Low 14/100 and an online-job offer promising salary
+12,000 per day with a wa.me contact link read only Medium 35/100; both now
+read High (gift/parcel-from-abroad + receive-or-it-returns wording,
+call-me-on-WhatsApp personal number, unrealistic daily-salary wording).
+A genuine Yango ride-discount promo linking to yango.go.link read Medium
+28/100; yango.go.link / yango.com joined the official-domain list (yango
+also joined the brand list, so a fake yango domain still reads High and an
+official link cannot launder a fee ask), and the promo now reads Low.
+Samples 14/14 EN+UR, genuine guards 16/16 Low, real-13 reported examples
+unchanged at 5 High / 7 Medium / 1 Low. These three cases were tuned on
+after being seen, so the rerun is a regression check, not proof.
